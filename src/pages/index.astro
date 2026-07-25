@@ -1,17 +1,215 @@
 ---
+import '../styles/global.css';
 
+const title = "Lean Vibe Engineering | Alexandre Poitevin";
+const description = "AI-assisted development, agentic workflows, and hands-on AI enablement for modern engineering teams.";
 ---
-
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <style>
+      /* Page-specific overrides or extensions can go here */
+      .hero {
+        position: relative;
+        padding: 8rem 0 6rem 0;
+        background: linear-gradient(135deg, var(--brand-purple) 0%, #06191b 50%, var(--brand-bg-deep) 100%);
+        border-bottom: 1px solid rgba(37,175,208,0.1);
+        overflow: hidden;
+      }
+      .hero::before {
+        content: '';
+        position: absolute;
+        top: -50%; left: -50%; width: 200%; height: 200%;
+        background: radial-gradient(circle, rgba(79,17,127,0.15) 0%, transparent 60%);
+        pointer-events: none;
+      }
+      .hero__grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 3rem;
+        align-items: center;
+      }
+      .hero__badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        color: var(--brand-cyan);
+        background: rgba(37,175,208,0.08);
+        padding: 0.35rem 0.75rem;
+        border-radius: var(--radius-full);
+        border: 1px solid rgba(37,175,208,0.2);
+        margin-bottom: 1.5rem;
+      }
+      .hero__title {
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        margin-bottom: 1.5rem;
+      }
+      .hero__description {
+        font-size: var(--text-lg);
+        margin-bottom: 2.5rem;
+      }
+      .hero__cta {
+        display: flex;
+        gap: 1rem;
+      }
+      
+      .features {
+        background: var(--brand-bg-deep);
+      }
+      .features__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+      
+      .cta-section {
+        background: linear-gradient(180deg, var(--brand-bg-deep) 0%, var(--brand-bg-dark) 100%);
+        border-top: 1px solid rgba(37,175,208,0.08);
+        text-align: center;
+      }
+      .cta-section__inner {
+        max-width: 700px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      
+      .footer {
+        padding: 3rem 0;
+        background: #02080a;
+        border-top: 1px solid rgba(37,175,208,0.05);
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        color: var(--brand-teal-muted);
+      }
+      .footer__inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      @media (max-width: 768px) {
+        .hero__grid { grid-template-columns: 1fr; text-align: center; }
+        .hero__cta { justify-content: center; }
+        .hero__badge { margin-inline: auto; }
+        .footer__inner { flex-direction: column; gap: 1rem; text-align: center; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Navigation -->
+    <nav class="nav">
+      <div class="container nav__inner">
+        <a href="/" class="nav__logo">
+          <span class="nav__logo-name">Alexandre Poitevin</span>
+          <span class="nav__logo-brand">Lean Vibe Engineering</span>
+        </a>
+        <ul class="nav__links">
+          <li><a href="#services">Enablement</a></li>
+          <li><a href="#about">Philosophy</a></li>
+          <li><a href="#contact" class="btn btn--secondary" style="padding: 0.4rem 1rem;">Let's Talk</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="hero__badge">
+            <span class="kw-cyan">●</span> Live Enablement & Coaching
+          </div>
+          <h1 class="hero__title">
+            Build clean. <span class="kw-magenta">Deliver fast.</span><br />
+            Govern your AI code.
+          </h1>
+          <div class="divider"></div>
+          <p class="hero__description">
+            Your developers are already using AI. The critical challenge is no longer speed, but <span class="kw-cyan">discipline</span>. I help engineering organizations design robust agentic workflows, train developers in AI-assisted craftsmanship, and prevent structural codebase decay.
+          </p>
+          <div class="hero__cta">
+            <a href="#contact" class="btn btn--primary">Get Started</a>
+            <a href="#services" class="btn btn--secondary">Explore Services</a>
+          </div>
+        </div>
+        <div class="hero__visual" style="display: flex; justify-content: center; align-items: center;">
+          <!-- SVG Emblem styled with brand colors -->
+          <svg width="280" height="280" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(var(--shadow-glow-cyan));">
+            <circle cx="100" cy="100" r="80" stroke="var(--brand-cyan)" stroke-width="2" stroke-dasharray="4 8" opacity="0.3" />
+            <circle cx="100" cy="100" r="60" stroke="var(--brand-purple)" stroke-width="1" opacity="0.5" />
+            <polygon points="100,30 160,135 40,135" stroke="var(--brand-red)" stroke-width="2" stroke-linejoin="round" opacity="0.8" />
+            <line x1="100" y1="30" x2="100" y2="170" stroke="var(--brand-cyan)" stroke-width="1.5" opacity="0.7" />
+            <line x1="40" y1="135" x2="160" y2="135" stroke="var(--brand-cyan)" stroke-width="1.5" opacity="0.7" />
+            <circle cx="100" cy="100" r="8" fill="var(--brand-amber)" />
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- Services / Pillars -->
+    <section id="services" class="section features">
+      <div class="container">
+        <h2 style="text-align: center; margin-bottom: 1rem;">How We Work</h2>
+        <p style="text-align: center; margin: 0 auto 3rem auto; max-width: 600px;">
+          Empower your team with clean practices designed for the age of agentic software creation.
+        </p>
+        
+        <div class="features__grid">
+          <div class="card">
+            <span class="pill pill--cyan" style="margin-bottom: 1rem;">Strategy</span>
+            <h3 style="margin: 0.5rem 0 1rem 0;">AI Enablement & Governance</h3>
+            <p style="font-size: var(--text-sm);">
+              Establish continuous quality gates, automated testing practices, and model orchestration guardrails that prevent AI-generated drift.
+            </p>
+          </div>
+          
+          <div class="card">
+            <span class="pill pill--cyan" style="margin-bottom: 1rem;">Coaching</span>
+            <h3 style="margin: 0.5rem 0 1rem 0;">Hands-on Mentorship</h3>
+            <p style="font-size: var(--text-sm);">
+              Direct coaching for senior developers and fractional CTOs to master prompt architectures, context management, and fast prototyping cycles.
+            </p>
+          </div>
+          
+          <div class="card">
+            <span class="pill pill--red" style="margin-bottom: 1rem;">Action</span>
+            <h3 style="margin: 0.5rem 0 1rem 0;">Workflow Bootstrapping</h3>
+            <p style="font-size: var(--text-sm);">
+              Embed custom tools, local agents, and test-first automation directly into your daily developer environment.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section id="contact" class="section cta-section">
+      <div class="container cta-section__inner">
+        <h2 class="kw-amber">Accelerate with Vibe Engineering</h2>
+        <p>
+          Ready to scale your developer output without losing architectural control? Let's build a clean, bulletproof execution model for your organization.
+        </p>
+        <a href="mailto:alexandre.poitevin.dev@gmail.com" class="btn btn--primary" style="margin-top: 1.5rem;">
+          Get in Touch
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span>© {new Date().getFullYear()} Lean Vibe Engineering. All rights reserved.</span>
+        <span>Made with <span class="kw-red">♥</span> in Brittany, France</span>
+      </div>
+    </footer>
+  </body>
 </html>
