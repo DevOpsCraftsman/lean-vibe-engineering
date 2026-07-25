@@ -6,9 +6,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
-  /* Layout backgrounds: Pure Black & Very Dark Grey/Teal */
-  --bg:              #000000;  /* Pure black background */
-  --panel:           #071517;  /* Deep dark panel (dark teal/grey) */
+  /* Layout backgrounds: Brand Deep Dark Teal */
+  --bg:              #040e10;  /* Brand deep dark teal background */
+  --panel:           #0c2d32;  /* Deep dark panel (dark teal/grey) */
   --ink:             #e8faf9;  /* Offwhite text */
   
   /* Brand accents */
