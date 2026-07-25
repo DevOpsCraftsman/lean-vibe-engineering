@@ -1,33 +1,31 @@
 /* ============================================================
-   LEAN VIBE ENGINEERING — Brand Design System
+   LEAN VIBE ENGINEERING — Brand Design System (Flat Dark Theme)
    Source of truth: @wareness/strategy/branding/palette.md
+   Infographics Design: @wareness/tech/infographics/DESIGN.md
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
-  --brand-bg-deep:   #040e10;
-  --brand-bg-dark:   #0c2d32;
-  --brand-bg-panel:  #0e3238;
-  --brand-purple:    #4f117f;
-  --brand-offwhite:  #e8faf9;
-  --brand-cyan:      #25afd0;
-  --brand-red:       #e2294d;
-  --brand-amber:     #fbb13d;
-  --brand-green:     #8bd041;
-  --brand-magenta:   #d015ff;
+  /* 8 core brand colors extracted from Canva assets */
+  --bg:              #040e10;  /* Fond sombre: teal quasi-noir plein cadre */
+  --panel:           #0c2d32;  /* Panneau: teal de marque un cran plus clair */
+  --ink:             #e8faf9;  /* Texte principal: blanc cassé de marque */
+  
+  --brand-purple:    #4f117f;  /* Violet de marque */
+  --brand-cyan:      #25afd0;  /* Cyan de marque (accent principal / OK) */
+  --brand-red:       #e2294d;  /* Rouge de marque (négatif / danger) */
+  --brand-amber:     #fbb13d;  /* Ambre de marque (attention / avertissement) */
+  --brand-green:     #8bd041;  /* Vert de marque (positif / check) */
+  --brand-magenta:   #d015ff;  /* Magenta de marque (emphase exceptionnelle) */
 
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Poppins', 'Avenir Next', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  --radius-sm:   4px;
-  --radius-md:   8px;
-  --radius-lg:   12px;
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
   --radius-full: 9999px;
-
-  --shadow-glow-red:  0 0 28px rgba(226,41,77,0.35);
-  --shadow-glow-cyan: 0 0 24px rgba(37,175,208,0.3);
-  --shadow-card:      0 4px 20px rgba(0,0,0,0.5);
 
   --transition-fast: 150ms ease;
   --transition-base: 250ms ease;
@@ -39,87 +37,144 @@ html {
   font-size: 16px;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
   font-family: var(--font-sans);
-  line-height: 1.65;
-  color: var(--brand-offwhite);
-  background: var(--brand-bg-deep);
+  color: var(--ink);
+  background-color: var(--bg);
+  line-height: 1.5;
   min-height: 100vh;
 }
 
+/* ── Typography ─────────────────────────────────────────────── */
 h1, h2, h3, h4 {
-  font-weight: 700;
-  line-height: 1.15;
+  font-weight: 800;
+  line-height: 1.1;
   letter-spacing: -0.02em;
-  color: var(--brand-offwhite);
-}
-h1 { font-size: clamp(2.4rem, 6vw, 3.75rem); }
-h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
-h3 { font-size: clamp(1.2rem, 2.5vw, 1.5rem); }
-
-p { color: rgba(232,250,249,0.72); max-width: 64ch; }
-
-a { color: var(--brand-cyan); text-decoration: none; transition: color var(--transition-fast); }
-a:hover { color: var(--brand-offwhite); }
-
-code {
-  font-family: var(--font-mono);
-  font-size: 0.875em;
-  background: var(--brand-bg-dark);
-  color: var(--brand-cyan);
-  padding: 0.15em 0.4em;
-  border-radius: var(--radius-sm);
-  border: 1px solid rgba(37,175,208,0.2);
+  color: var(--ink);
 }
 
-/* ── Keyword colors (matching brand language) ───────────────── */
+h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); }
+h3 { font-size: clamp(1.25rem, 2.5vw, 1.75rem); }
+
+p { color: rgba(232, 250, 249, 0.75); }
+
+/* ── Keyword color highlights (flat styling matching banners) ── */
 .kw-cyan    { color: var(--brand-cyan); }
 .kw-red     { color: var(--brand-red); }
 .kw-amber   { color: var(--brand-amber); }
 .kw-green   { color: var(--brand-green); }
-.kw-magenta { color: var(--brand-magenta); font-style: italic; }
+.kw-magenta { color: var(--brand-magenta); font-style: italic; font-weight: 700; }
 
-/* ── Layout ─────────────────────────────────────────────────── */
+/* ── Layout & Containers ─────────────────────────────────────── */
 .container {
   width: 100%;
-  max-width: 1160px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 2rem;
 }
-.section { padding: 6rem 0; }
+.section { padding: 5rem 0; }
 
-/* ── Nav ────────────────────────────────────────────────────── */
+/* ── Flat UI Cards & Panels (matching infographic panels) ────── */
+.panel-card {
+  background: var(--panel);
+  border: 1.5px solid rgba(37, 175, 208, 0.2);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem;
+  transition: border-color var(--transition-base), transform var(--transition-base);
+}
+.panel-card:hover {
+  border-color: var(--brand-cyan);
+  transform: translateY(-2px);
+}
+
+.panel-card--outlined {
+  background: transparent;
+  border: 1.5px solid var(--brand-cyan);
+}
+
+/* ── Pills & Badges ─────────────────────────────────────────── */
+.pill {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pill--cyan   { background: var(--brand-cyan); color: var(--bg); }
+.pill--purple { background: var(--brand-purple); color: var(--ink); }
+.pill--red    { background: var(--brand-red); color: #fff; }
+.pill--green  { background: var(--brand-green); color: var(--bg); }
+.pill--amber  { background: var(--brand-amber); color: var(--bg); }
+
+/* ── Buttons ────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  font-family: var(--font-sans);
+  transition: all var(--transition-fast);
+}
+.btn--primary {
+  background: var(--brand-cyan);
+  color: var(--bg);
+}
+.btn--primary:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+.btn--secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--brand-cyan);
+}
+.btn--secondary:hover {
+  background: rgba(37, 175, 208, 0.1);
+  color: var(--ink);
+}
+
+/* ── Top Navigation ──────────────────────────────────────────── */
 .nav {
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 100;
-  padding: 1rem 0;
-  background: rgba(4,14,16,0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(37,175,208,0.07);
+  padding: 1.25rem 0;
+  background: var(--bg);
+  border-bottom: 1.5px solid rgba(232, 250, 249, 0.08);
 }
 .nav__inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-.nav__logo { text-decoration: none; display: flex; flex-direction: column; gap: 1px; }
+.nav__logo {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
 .nav__logo-name {
-  font-size: 0.875rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  color: var(--brand-offwhite);
+  color: var(--ink);
   letter-spacing: 0.01em;
 }
 .nav__logo-brand {
   font-size: 0.7rem;
   color: var(--brand-cyan);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  font-weight: 500;
+  font-weight: 600;
 }
 .nav__links {
   display: flex;
@@ -129,96 +184,35 @@ code {
 }
 .nav__links a {
   font-size: 0.875rem;
-  font-weight: 500;
-  color: rgba(232,250,249,0.6);
+  font-weight: 600;
+  color: rgba(232, 250, 249, 0.7);
   transition: color var(--transition-fast);
 }
-.nav__links a:hover { color: var(--brand-offwhite); }
-
-/* ── Buttons ────────────────────────────────────────────────── */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--radius-md);
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all var(--transition-base);
-  border: none;
-  text-decoration: none;
-  font-family: var(--font-sans);
-}
-.btn--primary {
-  background: var(--brand-red);
-  color: #fff;
-  box-shadow: var(--shadow-glow-red);
-}
-.btn--primary:hover {
-  background: #f03060;
-  color: #fff;
-  transform: translateY(-1px);
-  box-shadow: 0 0 36px rgba(226,41,77,0.5);
-}
-.btn--secondary {
-  background: transparent;
+.nav__links a:hover {
   color: var(--brand-cyan);
-  border: 1px solid rgba(37,175,208,0.4);
-}
-.btn--secondary:hover {
-  background: rgba(37,175,208,0.07);
-  border-color: var(--brand-cyan);
-  color: var(--brand-offwhite);
-  transform: translateY(-1px);
 }
 
-/* ── Cards ──────────────────────────────────────────────────── */
-.card {
-  background: var(--brand-bg-dark);
-  border: 1px solid rgba(37,175,208,0.09);
-  border-radius: var(--radius-lg);
-  padding: 1.75rem;
-  transition: border-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
+/* ── Checklists ─────────────────────────────────────────────── */
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
-.card:hover {
-  border-color: rgba(37,175,208,0.28);
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-card);
+.checklist__item {
+  display: flex;
+  gap: 1rem;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  align-items: baseline;
 }
-
-/* ── Pills ──────────────────────────────────────────────────── */
-.pill {
-  display: inline-block;
-  padding: 0.2em 0.75em;
-  border-radius: var(--radius-full);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.pill--cyan {
-  background: rgba(37,175,208,0.1);
+.checklist__box {
   color: var(--brand-cyan);
-  border: 1px solid rgba(37,175,208,0.22);
-}
-.pill--red {
-  background: rgba(226,41,77,0.1);
-  color: var(--brand-red);
-  border: 1px solid rgba(226,41,77,0.22);
-}
-
-/* ── Divider accent ─────────────────────────────────────────── */
-.divider {
-  width: 44px;
-  height: 3px;
-  background: linear-gradient(90deg, var(--brand-cyan), var(--brand-purple));
-  border-radius: var(--radius-full);
-  margin: 1rem 0;
+  font-size: 1.2rem;
+  font-weight: bold;
 }
 
 /* ── Responsive ─────────────────────────────────────────────── */
 @media (max-width: 768px) {
   .nav__links { display: none; }
-  .section { padding: 4rem 0; }
+  .section { padding: 3.5rem 0; }
 }
