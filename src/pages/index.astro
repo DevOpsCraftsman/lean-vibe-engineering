@@ -11,180 +11,195 @@ const description = "AI-assisted development, agentic workflows, and hands-on AI
     <title>{title}</title>
     <meta name="description" content={description} />
     <style>
-      .layout-choice {
-        position: fixed;
-        bottom: 20px;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 1000;
-        background: var(--panel);
-        border: 1.5px solid var(--brand-cyan);
-        padding: 0.75rem 1.5rem;
-        border-radius: var(--radius-md);
-        display: flex;
-        gap: 1rem;
-        align-items: center;
+      /* ── HERO SECTION ── */
+      .hero {
+        padding: 9rem 0 5rem 0;
+        border-bottom: 1.5px solid rgba(232, 250, 249, 0.08);
       }
-      .layout-choice span {
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        color: var(--ink);
-      }
-      .layout-btn {
-        background: rgba(255,255,255,0.05);
-        border: 1.5px solid rgba(255,255,255,0.1);
-        color: var(--ink);
-        padding: 0.35rem 0.85rem;
-        border-radius: var(--radius-sm);
-        cursor: pointer;
-        font-size: 0.8rem;
-        font-weight: 600;
-        transition: all var(--transition-fast);
-      }
-      .layout-btn:hover, .layout-btn.active {
-        background: var(--brand-cyan);
-        color: var(--bg);
-        border-color: var(--brand-cyan);
-      }
-
-      /* View toggles */
-      .alt-view {
-        display: none;
-      }
-      .alt-view.active {
-        display: block;
-      }
-
-      /* ==========================================
-         ALTERNATIVE 1: Editorial Cheat Sheet layout
-         ========================================== */
-      .alt1__hero {
-        padding: 10rem 0 5rem 0;
-        max-width: 900px;
-      }
-      .alt1__meta {
-        font-family: var(--font-mono);
-        font-size: 0.9rem;
-        color: var(--brand-cyan);
-        margin-bottom: 1.5rem;
-      }
-      .alt1__title {
-        font-size: clamp(2.5rem, 6vw, 4.25rem);
-        margin-bottom: 2rem;
-      }
-      .alt1__body {
-        font-size: 1.25rem;
-        line-height: 1.55;
-        color: rgba(232, 250, 249, 0.85);
-        margin-bottom: 3.5rem;
-      }
-      .alt1__banner {
-        background: var(--brand-purple);
-        color: var(--ink);
-        border-radius: 12px;
-        padding: 1.25rem 2rem;
-        font-size: 1.5rem;
-        font-weight: 700;
-        margin-bottom: 2rem;
-        display: inline-block;
-      }
-      .alt1__banner u {
-        text-underline-offset: 6px;
-        text-decoration-thickness: 3px;
-      }
-      .alt1__panel {
-        margin-top: 2rem;
-        margin-bottom: 3.5rem;
-      }
-      .alt1__pills-row {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        flex-wrap: wrap;
-        margin-top: 2rem;
-      }
-      .alt1__pills-label {
-        font-weight: 700;
-        font-size: 1.1rem;
-      }
-
-      /* ==========================================
-         ALTERNATIVE 2: Compare Matrix / Good vs Bad
-         ========================================== */
-      .alt2__hero {
-        padding: 10rem 0 5rem 0;
-        text-align: center;
-        max-width: 800px;
-        margin: 0 auto;
-      }
-      .alt2__hero p {
-        font-size: 1.2rem;
-        margin-top: 1.5rem;
-        margin-bottom: 3rem;
-      }
-      .alt2__matrix {
+      .hero__inner {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 2.5rem;
-        margin-bottom: 4rem;
+        gap: 4rem;
+        align-items: center;
       }
-      @media (max-width: 768px) {
-        .alt2__matrix { grid-template-columns: 1fr; }
+      @media (max-width: 900px) {
+        .hero__inner { grid-template-columns: 1fr; gap: 3rem; }
       }
-      .alt2__column {
+      .hero__tag {
+        font-family: var(--font-mono);
+        color: var(--brand-amber);
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+      }
+      .hero__title {
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+      }
+      .hero__desc {
+        font-size: 1.15rem;
+        line-height: 1.55;
+        margin-bottom: 2.5rem;
+      }
+      .hero__ctas {
+        display: flex;
+        gap: 1rem;
+      }
+
+      /* ── CHEAT SHEET COMPONENT (Hero Right / Visual) ── */
+      .sheet {
+        background: var(--panel);
+        border: 1.5px solid rgba(37, 175, 208, 0.2);
+        border-radius: var(--radius-lg);
+        padding: 2rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      }
+      .sheet__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 1.5px solid rgba(232, 250, 249, 0.1);
+        padding-bottom: 1.25rem;
+        margin-bottom: 1.5rem;
+      }
+      .sheet__title {
+        font-size: 1.35rem;
+        font-weight: 800;
+        line-height: 1.15;
+      }
+      .sheet__byline {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--brand-cyan);
+        text-align: right;
+      }
+      .sheet__banner {
+        background: var(--brand-purple);
+        color: var(--ink);
+        padding: 0.5rem 1rem;
+        border-radius: var(--radius-sm);
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        display: inline-block;
+      }
+      .sheet__list {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+      .sheet__item {
+        display: flex;
+        gap: 0.75rem;
+        font-size: 0.95rem;
+        line-height: 1.35;
+        align-items: baseline;
+      }
+      .sheet__box {
+        color: var(--brand-cyan);
+        font-weight: bold;
+      }
+      .sheet__footer {
+        font-size: 0.8rem;
+        color: var(--brand-teal-muted);
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(232, 250, 249, 0.08);
+      }
+
+      /* ── VALUE PROPOSITION / THREE-COLUMN GRID ── */
+      .pillars {
+        background: var(--bg);
+        border-bottom: 1.5px solid rgba(232, 250, 249, 0.08);
+      }
+      .pillars__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+      .pillar-card {
+        background: var(--panel);
+        border: 1.5px solid rgba(37, 175, 208, 0.15);
+        border-radius: var(--radius-lg);
+        padding: 2.5rem;
+        transition: border-color var(--transition-base), transform var(--transition-base);
+      }
+      .pillar-card:hover {
+        border-color: var(--brand-cyan);
+        transform: translateY(-2px);
+      }
+      .pillar-card__num {
+        font-family: var(--font-mono);
+        color: var(--brand-cyan);
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        display: block;
+      }
+      .pillar-card__title {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      /* ── OUTCOMES / COMPARE METRICS ── */
+      .outcomes {
+        background: var(--bg);
+      }
+      .outcomes__grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+      }
+      @media (max-width: 900px) {
+        .outcomes__grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      }
+      .outcomes__matrix {
+        display: flex;
+        flex-direction: column;
         border-radius: var(--radius-lg);
         overflow: hidden;
-        border: 1.5px solid rgba(232, 250, 249, 0.1);
+        border: 1.5px solid rgba(232, 250, 249, 0.08);
       }
-      .alt2__column-header {
-        padding: 1.5rem 2rem;
-        font-size: 1.5rem;
+      .outcomes__matrix-header {
+        background: var(--brand-green);
+        color: var(--bg);
+        padding: 1rem 1.5rem;
+        font-size: 1.25rem;
         font-weight: 800;
         text-align: center;
       }
-      .alt2__column-header--bad {
-        background: var(--brand-red);
-        color: #fff;
-      }
-      .alt2__column-header--good {
-        background: var(--brand-green);
-        color: var(--bg);
-      }
-      .alt2__column-body {
+      .outcomes__matrix-body {
         background: var(--panel);
-        padding: 2.5rem 2rem;
+        padding: 2rem;
         display: flex;
         flex-direction: column;
-        gap: 1.75rem;
+        gap: 1.25rem;
       }
-      .alt2__item {
-        font-size: 1.1rem;
+      .outcomes__matrix-item {
+        font-size: 1.05rem;
         line-height: 1.4;
       }
 
-      /* ==========================================
-         ALTERNATIVE 3: Multi-Panel Blueprint
-         ========================================== */
-      .alt3__hero {
-        padding: 9rem 0 4rem 0;
+      /* ── FOOTER ── */
+      .footer {
+        padding: 3rem 0;
+        background: #02080a;
+        border-top: 1.5px solid rgba(232, 250, 249, 0.05);
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--brand-teal-muted);
       }
-      .alt3__grid {
-        display: grid;
-        grid-template-columns: 1fr 1.2fr;
-        gap: 3.5rem;
-        align-items: start;
-        margin-bottom: 5rem;
-      }
-      @media (max-width: 900px) {
-        .alt3__grid { grid-template-columns: 1fr; }
-      }
-      .alt3__blueprints {
+      .footer__inner {
         display: flex;
-        flex-direction: column;
-        gap: 2rem;
+        justify-content: space-between;
+        align-items: center;
       }
-      .alt3__card {
-        border: 1.5px dashed rgba(37, 175, 208, 0.3);
+      @media (max-width: 768px) {
+        .footer__inner { flex-direction: column; gap: 1rem; text-align: center; }
       }
     </style>
   </head>
@@ -196,152 +211,138 @@ const description = "AI-assisted development, agentic workflows, and hands-on AI
           <span class="nav__logo-name">Alexandre Poitevin</span>
           <span class="nav__logo-brand">Lean Vibe Engineering</span>
         </a>
+        <ul class="nav__links">
+          <li><a href="#enablement">Enablement</a></li>
+          <li><a href="#outcomes">Outcomes</a></li>
+          <li><a href="mailto:alexandre.poitevin.dev@gmail.com" class="btn btn--secondary" style="padding: 0.4rem 1rem;">Let's Talk</a></li>
+        </ul>
       </div>
     </nav>
 
-    <!-- Alternative 1: Flat Cheat Sheet -->
-    <div id="view-alt1" class="alt-view active">
-      <div class="container">
-        <header class="alt1__hero">
-          <div class="alt1__meta">BY ALEXANDRE POITEVIN &middot; LEAN VIBE ENGINEERING</div>
-          <h1 class="alt1__title">
-            Your Worst Enemy: <span class="kw-magenta">Unknown Unknowns</span>
+    <!-- Hero Section (Landing layout combining Pitch + Cheat Sheet) -->
+    <header class="hero">
+      <div class="container hero__inner">
+        <div class="hero__left">
+          <div class="hero__tag">Hands-On Enablement & Coaching</div>
+          <h1 class="hero__title">
+            Build clean.<br />
+            Deliver fast.<br />
+            <span class="kw-cyan">Govern your AI code.</span>
           </h1>
-          <p class="alt1__body">
-            Your developers are already using AI. The critical challenge is no longer speed, but <span class="kw-cyan">discipline</span>. I help engineering organizations design robust agentic workflows, train developers in AI-assisted craftsmanship, and prevent structural codebase decay.
+          <p class="hero__desc">
+            Your developers are already using AI. The critical challenge is no longer speed, but <span class="kw-magenta">discipline</span>. I help engineering organizations design robust agentic workflows, train developers in AI-assisted craftsmanship, and prevent structural codebase decay.
           </p>
-          <div class="alt1__banner">The 5-point <u>discipline</u> checklist</div>
-
-          <div class="panel-card alt1__panel">
-            <div class="checklist">
-              <div class="checklist__item">
-                <span class="checklist__box">☐</span>
-                <span>Write the <span class="kw-red">red test first</span> — reproduce the bug before any fix is coded.</span>
-              </div>
-              <div class="checklist__item">
-                <span class="checklist__box">☐</span>
-                <span>Green CI proves the <span class="kw-green">business consequence</span>, not the commit label.</span>
-              </div>
-              <div class="checklist__item">
-                <span class="checklist__box">☐</span>
-                <span>Every manual check found becomes an <span class="kw-cyan">automated sensor</span> in the codebase.</span>
-              </div>
-              <div class="checklist__item">
-                <span class="checklist__box">☐</span>
-                <span><span class="kw-amber">Dark-launch</span> in-progress features behind flags to keep main deployable.</span>
-              </div>
-              <div class="checklist__item">
-                <span class="checklist__box">☐</span>
-                <span>Human review becomes <span class="kw-magenta">risk-targeted sampling</span>, not line-by-line rereading.</span>
-              </div>
-            </div>
+          <div class="hero__ctas">
+            <a href="mailto:alexandre.poitevin.dev@gmail.com" class="btn btn--primary">Request a Teardown</a>
+            <a href="#enablement" class="btn btn--secondary">Explore Framework</a>
           </div>
+        </div>
 
-          <div class="alt1__pills-row">
-            <span class="alt1__pills-label">The shift:</span>
-            <span class="pill pill--red">AI writes the code</span>
-            <span class="pill pill--cyan">Humans own the risk</span>
-            <span class="pill pill--green">Sensors over rereads</span>
-            <span class="pill pill--amber">Ship without fear</span>
-          </div>
-        </header>
-      </div>
-    </div>
-
-    <!-- Alternative 2: Compare Matrix -->
-    <div id="view-alt2" class="alt-view">
-      <div class="container">
-        <header class="alt2__hero">
-          <h1>How We Change the Game</h1>
-          <p>Moving from the illusion of velocity to real, sustainable throughput.</p>
-        </header>
-
-        <div class="alt2__matrix">
-          <div class="alt2__column">
-            <div class="alt2__column-header alt2__column-header--bad">
-              The Illusion (Hype Loop)
+        <div class="hero__right">
+          <!-- Infographic-style Cheat Sheet integrated directly inside the Hero -->
+          <div class="sheet">
+            <div class="sheet__header">
+              <div class="sheet__title">Is your harness letting<br />invisible damage through?</div>
+              <div class="sheet__byline">
+                BY ALEXANDRE POITEVIN<br />LEAN VIBE ENGINEERING
+              </div>
             </div>
-            <div class="alt2__column-body">
-              <div class="alt2__item">❌ Generating thousands of lines of unverified code.</div>
-              <div class="alt2__item">❌ Reviewing huge PRs line-by-line after they are written.</div>
-              <div class="alt2__item">❌ Depending on staging environments for verification.</div>
-              <div class="alt2__item">❌ Accepting silent codebase design degradation.</div>
+            <div class="sheet__banner">The 5-point <u>discipline</u> checklist</div>
+            <div class="sheet__list">
+              <div class="sheet__item">
+                <span class="sheet__box">☑</span>
+                <span>Each bug fixed has a <span class="kw-red">red test</span> that reproduces it first.</span>
+              </div>
+              <div class="sheet__item">
+                <span class="sheet__box">☑</span>
+                <span>Green CI proves <span class="kw-green">business consequence</span>, not the commit message.</span>
+              </div>
+              <div class="sheet__item">
+                <span class="sheet__box">☑</span>
+                <span>Every manual verification found becomes an <span class="kw-cyan">automated sensor</span>.</span>
+              </div>
+              <div class="sheet__item">
+                <span class="sheet__box">☐</span>
+                <span>Line-by-line review follows the pace of the AI agent (spoiler: it doesn't).</span>
+              </div>
+              <div class="sheet__item">
+                <span class="sheet__box">☑</span>
+                <span>Database migrations are <span class="kw-amber">repeatable and reversible</span>.</span>
+              </div>
             </div>
-          </div>
-
-          <div class="alt2__column">
-            <div class="alt2__column-header alt2__column-header--good">
-              The Reality (Lean Vibe)
-            </div>
-            <div class="alt2__column-body">
-              <div class="alt2__item">✔ Writing the <span class="kw-green">red test first</span> to isolate exact behaviors.</div>
-              <div class="alt2__item">✔ Shrinking target batch size to <span class="kw-cyan">&lt;200 LOC</span> per iteration.</div>
-              <div class="alt2__item">✔ Locking execution boundaries with <span class="kw-amber">continuous production gates</span>.</div>
-              <div class="alt2__item">✔ Treating architecture as a strict <span class="kw-magenta">design material</span>.</div>
+            <div class="sheet__footer">
+              4 checkmarks out of 5 — the last one is the one that costs a production crash.
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </header>
 
-    <!-- Alternative 3: Multi-Panel Blueprint -->
-    <div id="view-alt3" class="alt-view">
+    <!-- Services / Pillars (The structured offer) -->
+    <section id="enablement" class="section pillars">
       <div class="container">
-        <header class="alt3__hero">
-          <h1>Technical Enablement Blueprint</h1>
-          <p style="margin-top: 1rem; max-width: 600px;">A structured approach to wrapping AI prompt speed in unbreakable quality boundaries.</p>
-        </header>
-
-        <div class="alt3__grid">
-          <div class="panel-card panel-card--outlined">
-            <h2 class="kw-cyan" style="margin-bottom: 1.5rem;">01 / ENABLEMENT</h2>
-            <h3 style="margin-bottom: 1rem;">Developer Coaching</h3>
-            <p style="font-size: 0.95rem; line-height: 1.5; margin-bottom: 2rem;">
-              Mastering prompt architectures, context limits, and fast local feedback loops to keep agents on track.
+        <h2 style="margin-bottom: 3rem; text-align: center;">Technical Enablement Blueprint</h2>
+        <div class="pillars__grid">
+          <div class="pillar-card">
+            <span class="pillar-card__num">01 / TRAINING</span>
+            <h3 class="pillar-card__title">Developer Coaching</h3>
+            <p style="font-size: 0.95rem; line-height: 1.5;">
+              Train your senior developers and fractional CTOs to master prompt architectures, handle context limits, and use fast local feedback loops.
             </p>
-            <a href="mailto:alexandre.poitevin.dev@gmail.com" class="btn btn--secondary">Get in Touch</a>
           </div>
 
-          <div class="alt3__blueprints">
-            <div class="panel-card alt3__card">
-              <span class="pill pill--purple" style="margin-bottom: 1rem;">GOVERNANCE</span>
-              <h3 style="margin-bottom: 0.5rem;">Continuous Quality Gates</h3>
-              <p style="font-size: 0.9rem;">Prevent AI-generated codebase drift with automated contract checkers, staged UI assertions, and test-first requirements.</p>
-            </div>
+          <div class="pillar-card">
+            <span class="pillar-card__num">02 / WORKFLOWS</span>
+            <h3 class="pillar-card__title">Continuous Quality Gates</h3>
+            <p style="font-size: 0.95rem; line-height: 1.5;">
+              Protect your codebase design from AI-generated drift. Integrate custom checkers, automated contract assertions, and test-first rulesets.
+            </p>
+          </div>
 
-            <div class="panel-card alt3__card">
-              <span class="pill pill--green" style="margin-bottom: 1rem;">PRACTICE</span>
-              <h3 style="margin-bottom: 0.5rem;">Small Batch Delivery</h3>
-              <p style="font-size: 0.9rem;">Cut pull request review time in half by enforcing tiny vertical slices. Build confidence through immediate production integrations.</p>
+          <div class="pillar-card">
+            <span class="pillar-card__num">03 / DELIVERY</span>
+            <h3 class="pillar-card__title">Small-Batch Discipline</h3>
+            <p style="font-size: 0.95rem; line-height: 1.5;">
+              Divide pull requests into tiny vertical slices. Accelerate delivery and review speeds through immediate production integration.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Outcomes (The Good vs Bad reality check) -->
+    <section id="outcomes" class="section outcomes">
+      <div class="container outcomes__grid">
+        <div class="outcomes__left">
+          <h2>Moving from Illusion to Reality</h2>
+          <p style="margin-top: 1.5rem; font-size: 1.1rem; line-height: 1.5; margin-bottom: 2rem;">
+            When coding speed spikes, code reviews and quality gates must change format. I help organizations move away from slow manual checks and build high-confidence automated environments.
+          </p>
+          <a href="mailto:alexandre.poitevin.dev@gmail.com" class="btn btn--primary">Let's Discuss Your Context</a>
+        </div>
+
+        <div class="outcomes__right">
+          <div class="outcomes__matrix">
+            <div class="outcomes__matrix-header">
+              The Safe & Sustainable Reality
+            </div>
+            <div class="outcomes__matrix-body">
+              <div class="outcomes__matrix-item">✔ Working in tiny vertical slices (<span class="kw-cyan">&lt;200 LOC</span> per PR).</div>
+              <div class="outcomes__matrix-item">✔ Reproducing bugs using a <span class="kw-red">red test</span> before applying any fix.</div>
+              <div class="outcomes__matrix-item">✔ Treating codebase design as a strict, versioned <span class="kw-magenta">design material</span>.</div>
+              <div class="outcomes__matrix-item">✔ Relying on <span class="kw-green">continuous production sensors</span> rather than staging environments.</div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Layout Switcher Controls (Fixed Bottom) -->
-    <div class="layout-choice">
-      <span>Layout Mode:</span>
-      <button class="layout-btn active" onclick="switchLayout('alt1')">1. Cheat Sheet</button>
-      <button class="layout-btn" onclick="switchLayout('alt2')">2. Compare Matrix</button>
-      <button class="layout-btn" onclick="switchLayout('alt3')">3. Blueprint Grid</button>
-    </div>
-
-    <script is:inline>
-      function switchLayout(layoutId) {
-        document.querySelectorAll('.alt-view').forEach(view => {
-          view.classList.remove('active');
-        });
-        const activeView = document.getElementById('view-' + layoutId);
-        if (activeView) activeView.classList.add('active');
-
-        document.querySelectorAll('.layout-btn').forEach(btn => {
-          btn.classList.remove('active');
-          if (btn.innerText.toLowerCase().includes(layoutId)) {
-            btn.classList.add('active');
-          }
-        });
-      }
-    </script>
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span>© {new Date().getFullYear()} Lean Vibe Engineering. All rights reserved.</span>
+        <span>Made with <span class="kw-red">♥</span> in Brittany, France</span>
+      </div>
+    </footer>
   </body>
 </html>
