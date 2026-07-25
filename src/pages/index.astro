@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-
 const title = "Lean Vibe Engineering | Alexandre Poitevin";
 const description = "AI-assisted development, agentic workflows, and hands-on AI enablement for modern engineering teams.";
 ---
@@ -12,96 +11,204 @@ const description = "AI-assisted development, agentic workflows, and hands-on AI
     <title>{title}</title>
     <meta name="description" content={description} />
     <style>
-      /* Page-specific overrides or extensions can go here */
-      .hero {
-        position: relative;
-        padding: 8rem 0 6rem 0;
-        background: linear-gradient(135deg, var(--brand-purple) 0%, #06191b 50%, var(--brand-bg-deep) 100%);
-        border-bottom: 1px solid rgba(37,175,208,0.1);
-        overflow: hidden;
-      }
-      .hero::before {
-        content: '';
-        position: absolute;
-        top: -50%; left: -50%; width: 200%; height: 200%;
-        background: radial-gradient(circle, rgba(79,17,127,0.15) 0%, transparent 60%);
-        pointer-events: none;
-      }
-      .hero__grid {
-        display: grid;
-        grid-template-columns: 1.2fr 0.8fr;
-        gap: 3rem;
-        align-items: center;
-      }
-      .hero__badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        font-family: var(--font-mono);
-        font-size: var(--text-xs);
-        color: var(--brand-cyan);
-        background: rgba(37,175,208,0.08);
-        padding: 0.35rem 0.75rem;
-        border-radius: var(--radius-full);
-        border: 1px solid rgba(37,175,208,0.2);
-        margin-bottom: 1.5rem;
-      }
-      .hero__title {
-        font-size: clamp(2.5rem, 6vw, 4rem);
-        margin-bottom: 1.5rem;
-      }
-      .hero__description {
-        font-size: var(--text-lg);
-        margin-bottom: 2.5rem;
-      }
-      .hero__cta {
+      .layout-choice {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1000;
+        background: rgba(12, 45, 50, 0.95);
+        border: 1px solid var(--brand-cyan);
+        padding: 0.75rem 1.5rem;
+        border-radius: var(--radius-lg);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         display: flex;
         gap: 1rem;
+        align-items: center;
+        backdrop-filter: blur(10px);
       }
-      
-      .features {
-        background: var(--brand-bg-deep);
+      .layout-choice span {
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        color: var(--brand-offwhite);
       }
-      .features__grid {
+      .layout-btn {
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--brand-offwhite);
+        padding: 0.25rem 0.75rem;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        font-size: var(--text-xs);
+        transition: all var(--transition-fast);
+      }
+      .layout-btn:hover, .layout-btn.active {
+        background: var(--brand-cyan);
+        color: var(--brand-bg-deep);
+        border-color: var(--brand-cyan);
+      }
+
+      /* Base Alternative Styles (hidden by default) */
+      .alt-view {
+        display: none;
+      }
+      .alt-view.active {
+        display: block;
+      }
+
+      /* ==========================================
+         ALTERNATIVE 1: Low-Hype Editorial (Clean typography, high whitespace, no icons/decorations)
+         ========================================== */
+      .alt1__hero {
+        padding: 10rem 0 6rem 0;
+        max-width: 800px;
+      }
+      .alt1__meta {
+        font-family: var(--font-mono);
+        font-size: var(--text-sm);
+        color: var(--brand-cyan);
+        margin-bottom: 2rem;
+      }
+      .alt1__title {
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+        font-weight: 800;
+        line-height: 1.05;
+        margin-bottom: 2.5rem;
+        letter-spacing: -0.03em;
+      }
+      .alt1__body {
+        font-size: var(--text-xl);
+        line-height: 1.5;
+        color: rgba(232, 250, 249, 0.85);
+        margin-bottom: 3.5rem;
+      }
+      .alt1__section {
+        border-top: 1px solid rgba(37,175,208,0.1);
+        padding: 6rem 0;
+      }
+      .alt1__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 3rem;
+        margin-top: 3rem;
+      }
+      .alt1__item {
+        border-left: 2px solid var(--brand-purple);
+        padding-left: 1.5rem;
+      }
+      .alt1__item h3 {
+        margin-bottom: 1rem;
+      }
+
+      /* ==========================================
+         ALTERNATIVE 2: The Action-First Toolbox (Practical, evidence-driven code blocks & direct metrics)
+         ========================================= */
+      .alt2__hero {
+        padding: 8rem 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+      @media (max-width: 900px) {
+        .alt2__hero { grid-template-columns: 1fr; }
+      }
+      .alt2__console {
+        background: #020708;
+        border: 1px solid rgba(37,175,208,0.15);
+        border-radius: var(--radius-lg);
+        font-family: var(--font-mono);
+        overflow: hidden;
+        box-shadow: var(--shadow-card);
+      }
+      .alt2__console-header {
+        background: rgba(12, 45, 50, 0.5);
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid rgba(37,175,208,0.1);
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.75rem;
+        color: var(--brand-teal-muted);
+      }
+      .alt2__console-dots {
+        display: flex;
+        gap: 6px;
+      }
+      .alt2__console-dot {
+        width: 10px; height: 10px; border-radius: 50%;
+      }
+      .alt2__console-body {
+        padding: 1.5rem;
+        font-size: var(--text-sm);
+        line-height: 1.6;
+      }
+      .alt2__metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin: 4rem 0;
+      }
+      .alt2__metric-card {
+        background: var(--brand-bg-dark);
+        border: 1px solid rgba(37,175,208,0.1);
+        border-radius: var(--radius-md);
+        padding: 1.5rem;
+        text-align: center;
+      }
+      .alt2__metric-val {
+        font-family: var(--font-mono);
+        font-size: var(--text-3xl);
+        font-weight: 700;
+        color: var(--brand-red);
+      }
+
+      /* ==========================================
+         ALTERNATIVE 3: Modern Dark Minimal (Sleek dark layout with thin glowing borders & high-signal cards)
+         ========================================= */
+      .alt3__hero {
+        text-align: center;
+        padding: 10rem 0 8rem 0;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .alt3__badge {
+        display: inline-block;
+        padding: 0.25rem 1rem;
+        background: linear-gradient(90deg, rgba(79, 17, 127, 0.3), rgba(37, 175, 208, 0.1));
+        border: 1px solid rgba(210, 21, 255, 0.25);
+        border-radius: var(--radius-full);
+        font-size: var(--text-xs);
+        font-family: var(--font-mono);
+        color: var(--brand-magenta);
+        margin-bottom: 2rem;
+      }
+      .alt3__title {
+        font-size: clamp(2.5rem, 7vw, 4.75rem);
+        line-height: 1.1;
+        letter-spacing: -0.04em;
+        margin-bottom: 2rem;
+      }
+      .alt3__description {
+        font-size: var(--text-lg);
+        max-width: 600px;
+        margin: 0 auto 3rem auto;
+      }
+      .alt3__services {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
         gap: 2rem;
-        margin-top: 3rem;
       }
-      
-      .cta-section {
-        background: linear-gradient(180deg, var(--brand-bg-deep) 0%, var(--brand-bg-dark) 100%);
-        border-top: 1px solid rgba(37,175,208,0.08);
-        text-align: center;
+      .alt3__card {
+        background: rgba(12, 45, 50, 0.4);
+        border: 1px dashed rgba(37,175,208,0.2);
+        border-radius: var(--radius-lg);
+        padding: 2.5rem;
+        transition: all var(--transition-base);
       }
-      .cta-section__inner {
-        max-width: 700px;
-        margin: 0 auto;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 1.5rem;
-      }
-      
-      .footer {
-        padding: 3rem 0;
-        background: #02080a;
-        border-top: 1px solid rgba(37,175,208,0.05);
-        font-family: var(--font-mono);
-        font-size: var(--text-xs);
-        color: var(--brand-teal-muted);
-      }
-      .footer__inner {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-
-      @media (max-width: 768px) {
-        .hero__grid { grid-template-columns: 1fr; text-align: center; }
-        .hero__cta { justify-content: center; }
-        .hero__badge { margin-inline: auto; }
-        .footer__inner { flex-direction: column; gap: 1rem; text-align: center; }
+      .alt3__card:hover {
+        border-style: solid;
+        border-color: var(--brand-magenta);
+        box-shadow: 0 0 30px rgba(208,21,255,0.1);
       }
     </style>
   </head>
@@ -113,103 +220,163 @@ const description = "AI-assisted development, agentic workflows, and hands-on AI
           <span class="nav__logo-name">Alexandre Poitevin</span>
           <span class="nav__logo-brand">Lean Vibe Engineering</span>
         </a>
-        <ul class="nav__links">
-          <li><a href="#services">Enablement</a></li>
-          <li><a href="#about">Philosophy</a></li>
-          <li><a href="#contact" class="btn btn--secondary" style="padding: 0.4rem 1rem;">Let's Talk</a></li>
-        </ul>
       </div>
     </nav>
 
-    <!-- Hero Section -->
-    <header class="hero">
-      <div class="container hero__grid">
-        <div class="hero__content">
-          <div class="hero__badge">
-            <span class="kw-cyan">●</span> Live Enablement & Coaching
-          </div>
-          <h1 class="hero__title">
-            Build clean. <span class="kw-magenta">Deliver fast.</span><br />
-            Govern your AI code.
-          </h1>
-          <div class="divider"></div>
-          <p class="hero__description">
-            Your developers are already using AI. The critical challenge is no longer speed, but <span class="kw-cyan">discipline</span>. I help engineering organizations design robust agentic workflows, train developers in AI-assisted craftsmanship, and prevent structural codebase decay.
-          </p>
-          <div class="hero__cta">
-            <a href="#contact" class="btn btn--primary">Get Started</a>
-            <a href="#services" class="btn btn--secondary">Explore Services</a>
-          </div>
+    <!-- Alternative 1 -->
+    <div id="view-alt1" class="alt-view active">
+      <header class="container alt1__hero">
+        <div class="alt1__meta">EXCELLENCE-FIRST / EDITORIAL</div>
+        <h1 class="alt1__title">
+          Build clean. Deliver fast. <span class="kw-cyan">Govern your AI-generated code.</span>
+        </h1>
+        <p class="alt1__body">
+          Your developers are already using AI. The critical challenge is no longer speed, but <span class="kw-red">discipline</span>. I help engineering organizations design robust agentic workflows, train developers in AI-assisted craftsmanship, and prevent structural codebase decay.
+        </p>
+        <div>
+          <a href="mailto:alexandre.poitevin.dev@gmail.com" class="btn btn--primary">Get in Touch</a>
         </div>
-        <div class="hero__visual" style="display: flex; justify-content: center; align-items: center;">
-          <!-- SVG Emblem styled with brand colors -->
-          <svg width="280" height="280" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(var(--shadow-glow-cyan));">
-            <circle cx="100" cy="100" r="80" stroke="var(--brand-cyan)" stroke-width="2" stroke-dasharray="4 8" opacity="0.3" />
-            <circle cx="100" cy="100" r="60" stroke="var(--brand-purple)" stroke-width="1" opacity="0.5" />
-            <polygon points="100,30 160,135 40,135" stroke="var(--brand-red)" stroke-width="2" stroke-linejoin="round" opacity="0.8" />
-            <line x1="100" y1="30" x2="100" y2="170" stroke="var(--brand-cyan)" stroke-width="1.5" opacity="0.7" />
-            <line x1="40" y1="135" x2="160" y2="135" stroke="var(--brand-cyan)" stroke-width="1.5" opacity="0.7" />
-            <circle cx="100" cy="100" r="8" fill="var(--brand-amber)" />
-          </svg>
-        </div>
-      </div>
-    </header>
+      </header>
 
-    <!-- Services / Pillars -->
-    <section id="services" class="section features">
+      <section class="alt1__section">
+        <div class="container">
+          <h2>Core Principles</h2>
+          <div class="alt1__grid">
+            <div class="alt1__item">
+              <h3>Small batches beat pipeline tweaks</h3>
+              <p>Reduce pull request sizes first. The fastest pipeline is the one reviewing 100 lines of code rather than 1,000.</p>
+            </div>
+            <div class="alt1__item">
+              <h3>Keep the monolith honest</h3>
+              <p>Split systems by boundaries only when evidence demands it. Avoid architectural heroics until you have runtime proof.</p>
+            </div>
+            <div class="alt1__item">
+              <h3>Production is the truth</h3>
+              <p>Fewer environments, stronger automated safeguards. Replace staging-theatre with continuous production validation.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Alternative 2 -->
+    <div id="view-alt2" class="alt-view">
       <div class="container">
-        <h2 style="text-align: center; margin-bottom: 1rem;">How We Work</h2>
-        <p style="text-align: center; margin: 0 auto 3rem auto; max-width: 600px;">
-          Empower your team with clean practices designed for the age of agentic software creation.
+        <header class="alt2__hero">
+          <div>
+            <span class="pill pill--red" style="margin-bottom: 1.5rem;">EVIDENCE-BASED</span>
+            <h1 style="margin-bottom: 1.5rem;">Disciplined AI Codebases</h1>
+            <p style="margin-bottom: 2rem;">
+              The speed of AI-generated code changes the bottleneck. The constraint is now review latency and hidden defect accumulation. I teach the technical discipline required to run AI models safely inside production teams.
+            </p>
+            <div style="display:flex; gap:1rem;">
+              <a href="mailto:alexandre.poitevin.dev@gmail.com" class="btn btn--primary">Request Teardown</a>
+              <a href="#metrics" class="btn btn--secondary">See Metrics</a>
+            </div>
+          </div>
+          <div class="alt2__console">
+            <div class="alt2__console-header">
+              <div class="alt2__console-dots">
+                <span class="alt2__console-dot" style="background:#ff5f56;"></span>
+                <span class="alt2__console-dot" style="background:#ffbd2e;"></span>
+                <span class="alt2__console-dot" style="background:#27c93f;"></span>
+              </div>
+              <span>lve-enablement --report</span>
+            </div>
+            <div class="alt2__console-body">
+              <span class="kw-cyan">$ agy review --staged-ui</span><br/>
+              <span class="kw-green">✔</span> UI capability contract verified.<br/>
+              <span class="kw-green">✔</span> Hollow assertions check passed.<br/>
+              <span class="kw-cyan">$ agy run-tests</span><br/>
+              <span class="kw-green">✔</span> 14 unit tests green.<br/>
+              <span class="kw-magenta">★ Exemption status: ACTIVE (approved by Alexandre Poitevin)</span>
+            </div>
+          </div>
+        </header>
+
+        <section id="metrics" style="padding: 4rem 0; border-top: 1px solid rgba(37,175,208,0.1);">
+          <h2 style="text-align:center;">Real-World Outcomes</h2>
+          <div class="alt2__metrics">
+            <div class="alt2__metric-card">
+              <div class="alt2__metric-val">-50%</div>
+              <div style="margin-top:0.5rem; font-size:var(--text-sm);">PR Review Latency</div>
+            </div>
+            <div class="alt2__metric-card">
+              <div class="alt2__metric-val">&lt;200 LOC</div>
+              <div style="margin-top:0.5rem; font-size:var(--text-sm);">Target Batch Size</div>
+            </div>
+            <div class="alt2__metric-card">
+              <div class="alt2__metric-val">100%</div>
+              <div style="margin-top:0.5rem; font-size:var(--text-sm);">English Content standard</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Alternative 3 -->
+    <div id="view-alt3" class="alt-view">
+      <header class="container alt3__hero">
+        <span class="alt3__badge">VIBE ENGINEERING</span>
+        <h1 class="alt3__title">
+          Build clean. <span class="kw-magenta">Deliver fast.</span> <span class="kw-cyan">Remain in control.</span>
+        </h1>
+        <p class="alt3__description">
+          Empower developers to move at prompt-speed while wrapping their changes in structured, unbreakable quality boundaries.
         </p>
-        
-        <div class="features__grid">
-          <div class="card">
-            <span class="pill pill--cyan" style="margin-bottom: 1rem;">Strategy</span>
-            <h3 style="margin: 0.5rem 0 1rem 0;">AI Enablement & Governance</h3>
-            <p style="font-size: var(--text-sm);">
-              Establish continuous quality gates, automated testing practices, and model orchestration guardrails that prevent AI-generated drift.
-            </p>
-          </div>
-          
-          <div class="card">
-            <span class="pill pill--cyan" style="margin-bottom: 1rem;">Coaching</span>
-            <h3 style="margin: 0.5rem 0 1rem 0;">Hands-on Mentorship</h3>
-            <p style="font-size: var(--text-sm);">
-              Direct coaching for senior developers and fractional CTOs to master prompt architectures, context management, and fast prototyping cycles.
-            </p>
-          </div>
-          
-          <div class="card">
-            <span class="pill pill--red" style="margin-bottom: 1rem;">Action</span>
-            <h3 style="margin: 0.5rem 0 1rem 0;">Workflow Bootstrapping</h3>
-            <p style="font-size: var(--text-sm);">
-              Embed custom tools, local agents, and test-first automation directly into your daily developer environment.
-            </p>
+        <div style="display:flex; gap:1.5rem; justify-content:center;">
+          <a href="mailto:alexandre.poitevin.dev@gmail.com" class="btn btn--primary">Get Started</a>
+        </div>
+      </header>
+
+      <section style="padding: 6rem 0; background: var(--brand-bg-dark);">
+        <div class="container">
+          <div class="alt3__services">
+            <div class="alt3__card">
+              <span class="kw-cyan" style="font-family:var(--font-mono); font-size:var(--text-lg);">01.</span>
+              <h3 style="margin: 1rem 0;">AI Enablement</h3>
+              <p style="font-size: var(--text-sm);">Bootstrap developer confidence. Set up continuous loops and automated quality gates designed for agentic coding models.</p>
+            </div>
+            <div class="alt3__card">
+              <span class="kw-red" style="font-family:var(--font-mono); font-size:var(--text-lg);">02.</span>
+              <h3 style="margin: 1rem 0;">CTO Coaching</h3>
+              <p style="font-size: var(--text-sm);">Direct mentorship for engineering leaders looking to maintain architectural control under high delivery pressure.</p>
+            </div>
+            <div class="alt3__card">
+              <span class="kw-amber" style="font-family:var(--font-mono); font-size:var(--text-lg);">03.</span>
+              <h3 style="margin: 1rem 0;">Clean Workflows</h3>
+              <p style="font-size: var(--text-sm);">Establish local tools, custom rulesets, and automated feedback engines that align code to your exact engineering standards.</p>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
-    <!-- Contact CTA -->
-    <section id="contact" class="section cta-section">
-      <div class="container cta-section__inner">
-        <h2 class="kw-amber">Accelerate with Vibe Engineering</h2>
-        <p>
-          Ready to scale your developer output without losing architectural control? Let's build a clean, bulletproof execution model for your organization.
-        </p>
-        <a href="mailto:alexandre.poitevin.dev@gmail.com" class="btn btn--primary" style="margin-top: 1.5rem;">
-          Get in Touch
-        </a>
-      </div>
-    </section>
+    <!-- Layout Switcher Controls (Fixed Bottom) -->
+    <div class="layout-choice">
+      <span>Layout Alternative:</span>
+      <button class="layout-btn active" onclick="switchLayout('alt1')">1. Editorial</button>
+      <button class="layout-btn" onclick="switchLayout('alt2')">2. Tactical</button>
+      <button class="layout-btn" onclick="switchLayout('alt3')">3. Modern Dark</button>
+    </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="container footer__inner">
-        <span>© {new Date().getFullYear()} Lean Vibe Engineering. All rights reserved.</span>
-        <span>Made with <span class="kw-red">♥</span> in Brittany, France</span>
-      </div>
-    </footer>
+    <script is:inline>
+      function switchLayout(layoutId) {
+        // Toggle view blocks
+        document.querySelectorAll('.alt-view').forEach(view => {
+          view.classList.remove('active');
+        });
+        const activeView = document.getElementById('view-' + layoutId);
+        if (activeView) activeView.classList.add('active');
+
+        // Toggle buttons active class
+        document.querySelectorAll('.layout-btn').forEach(btn => {
+          btn.classList.remove('active');
+          if (btn.innerText.toLowerCase().includes(layoutId)) {
+            btn.classList.add('active');
+          }
+        });
+      }
+    </script>
   </body>
 </html>
