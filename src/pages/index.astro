@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-
 const title = "Lean Vibe Engineering | Alexandre Poitevin";
 const description = "AI-assisted development, agentic workflows, and hands-on AI enablement for modern engineering teams.";
 ---
@@ -12,96 +11,184 @@ const description = "AI-assisted development, agentic workflows, and hands-on AI
     <title>{title}</title>
     <meta name="description" content={description} />
     <style>
-      /* Page-specific overrides or extensions can go here */
+      /* ── IDE SYNTAX THEME LAYOUT (Poppins + JetBrains Mono) ── */
+      
+      /* Global IDE layout resets */
+      body {
+        background-color: var(--bg); /* #040e10 */
+        color: var(--ink); /* #e8faf9 */
+        font-family: var(--font-sans);
+      }
+
+      /* Hero container */
       .hero {
-        position: relative;
-        padding: 8rem 0 6rem 0;
-        background: linear-gradient(135deg, var(--brand-purple) 0%, #06191b 50%, var(--brand-bg-deep) 100%);
-        border-bottom: 1px solid rgba(37,175,208,0.1);
-        overflow: hidden;
+        padding: 9rem 0 5rem 0;
+        border-bottom: 1.5px solid rgba(232, 250, 249, 0.08);
       }
-      .hero::before {
-        content: '';
-        position: absolute;
-        top: -50%; left: -50%; width: 200%; height: 200%;
-        background: radial-gradient(circle, rgba(79,17,127,0.15) 0%, transparent 60%);
-        pointer-events: none;
-      }
-      .hero__grid {
+      .hero__inner {
         display: grid;
-        grid-template-columns: 1.2fr 0.8fr;
-        gap: 3rem;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
         align-items: center;
       }
-      .hero__badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
+      @media (max-width: 900px) {
+        .hero__inner { grid-template-columns: 1fr; gap: 3rem; }
+      }
+      .hero__left {
+        display: flex;
+        flex-direction: column;
+      }
+      
+      /* Syntax Highlighted Title */
+      .syntax-title {
         font-family: var(--font-mono);
-        font-size: var(--text-xs);
-        color: var(--brand-cyan);
-        background: rgba(37,175,208,0.08);
-        padding: 0.35rem 0.75rem;
-        border-radius: var(--radius-full);
-        border: 1px solid rgba(37,175,208,0.2);
-        margin-bottom: 1.5rem;
+        font-size: clamp(2rem, 4vw, 3.25rem);
+        line-height: 1.3;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        margin-bottom: 2rem;
       }
-      .hero__title {
-        font-size: clamp(2.5rem, 6vw, 4rem);
-        margin-bottom: 1.5rem;
-      }
-      .hero__description {
-        font-size: var(--text-lg);
+      .syntax-title .keyword { color: var(--brand-red); font-weight: 700; }
+      .syntax-title .class { color: var(--brand-cyan); }
+      .syntax-title .string { color: var(--brand-green); }
+      .syntax-title .comment { color: var(--brand-teal-muted); font-size: 0.8em; display: block; margin-bottom: 0.5rem; }
+
+      .hero__desc {
+        font-size: 1.15rem;
+        line-height: 1.6;
         margin-bottom: 2.5rem;
       }
-      .hero__cta {
+
+      /* CTAs styled like terminal interactive options */
+      .hero__ctas {
         display: flex;
         gap: 1rem;
       }
+
+      /* ── IDE PANEL / CHEAT SHEET CARD ── */
+      .ide-window {
+        background: #020708;
+        border: 1.5px solid rgba(37, 175, 208, 0.15);
+        border-radius: 12px;
+        font-family: var(--font-mono);
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      }
+      .ide-window__header {
+        background: rgba(12, 45, 50, 0.5);
+        padding: 0.75rem 1rem;
+        border-bottom: 1.5px solid rgba(37, 175, 208, 0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.75rem;
+        color: var(--brand-teal-muted);
+      }
+      .ide-window__dots {
+        display: flex;
+        gap: 6px;
+      }
+      .ide-window__dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+      .ide-window__body {
+        padding: 2rem;
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
       
-      .features {
-        background: var(--brand-bg-deep);
-      }
-      .features__grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-        gap: 2rem;
-        margin-top: 3rem;
-      }
-      
-      .cta-section {
-        background: linear-gradient(180deg, var(--brand-bg-deep) 0%, var(--brand-bg-dark) 100%);
-        border-top: 1px solid rgba(37,175,208,0.08);
-        text-align: center;
-      }
-      .cta-section__inner {
-        max-width: 700px;
-        margin: 0 auto;
+      /* Checklist inside the IDE body, fully styled like JSON/YAML source code */
+      .code-list {
         display: flex;
         flex-direction: column;
-        align-items: center;
-        gap: 1.5rem;
+        gap: 1rem;
       }
-      
+      .code-line {
+        display: flex;
+        gap: 0.5rem;
+      }
+      .code-line__num {
+        color: rgba(102, 127, 130, 0.5);
+        user-select: none;
+        width: 25px;
+        text-align: right;
+        margin-right: 0.75rem;
+      }
+      .code-line__content {
+        color: var(--ink);
+      }
+      .code-line__key { color: var(--brand-cyan); }
+      .code-line__val-green { color: var(--brand-green); }
+      .code-line__val-red { color: var(--brand-red); }
+      .code-line__val-amber { color: var(--brand-amber); }
+      .code-line__bracket { color: var(--brand-magenta); }
+
+      /* ── VALUE PROPOSITIONS / SECTIONS ── */
+      .pillars {
+        background: var(--bg);
+        border-bottom: 1.5px solid rgba(232, 250, 249, 0.08);
+      }
+      .pillars__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+      .pillar-card {
+        background: var(--panel);
+        border: 1.5px solid rgba(232, 250, 249, 0.06);
+        border-radius: var(--radius-lg);
+        padding: 2.5rem;
+        transition: border-color var(--transition-base), transform var(--transition-base);
+      }
+      .pillar-card:hover {
+        border-color: var(--brand-cyan);
+        transform: translateY(-2px);
+      }
+      .pillar-card__title {
+        font-family: var(--font-mono);
+        font-size: 1.25rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      /* ── OUTCOMES COMPARISON SECTION ── */
+      .outcomes {
+        background: var(--bg);
+      }
+      .outcomes__grid {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 3.5rem;
+        align-items: center;
+      }
+      @media (max-width: 900px) {
+        .outcomes__grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      }
+      .outcomes__matrix {
+        background: #020708;
+        border: 1.5px solid rgba(232, 250, 249, 0.08);
+        border-radius: 12px;
+        padding: 2.5rem;
+        font-family: var(--font-mono);
+      }
+
+      /* ── FOOTER ── */
       .footer {
         padding: 3rem 0;
         background: #02080a;
-        border-top: 1px solid rgba(37,175,208,0.05);
+        border-top: 1.5px solid rgba(232, 250, 249, 0.05);
         font-family: var(--font-mono);
-        font-size: var(--text-xs);
+        font-size: 0.8rem;
         color: var(--brand-teal-muted);
       }
       .footer__inner {
         display: flex;
         justify-content: space-between;
         align-items: center;
-      }
-
-      @media (max-width: 768px) {
-        .hero__grid { grid-template-columns: 1fr; text-align: center; }
-        .hero__cta { justify-content: center; }
-        .hero__badge { margin-inline: auto; }
-        .footer__inner { flex-direction: column; gap: 1rem; text-align: center; }
       }
     </style>
   </head>
@@ -114,93 +201,147 @@ const description = "AI-assisted development, agentic workflows, and hands-on AI
           <span class="nav__logo-brand">Lean Vibe Engineering</span>
         </a>
         <ul class="nav__links">
-          <li><a href="#services">Enablement</a></li>
-          <li><a href="#about">Philosophy</a></li>
-          <li><a href="#contact" class="btn btn--secondary" style="padding: 0.4rem 1rem;">Let's Talk</a></li>
+          <li><a href="#enablement">Enablement</a></li>
+          <li><a href="#outcomes">Outcomes</a></li>
+          <li><a href="mailto:alexandre.poitevin.dev@gmail.com" class="btn btn--secondary" style="padding: 0.4rem 1rem;">Let's Talk</a></li>
         </ul>
       </div>
     </nav>
 
     <!-- Hero Section -->
     <header class="hero">
-      <div class="container hero__grid">
-        <div class="hero__content">
-          <div class="hero__badge">
-            <span class="kw-cyan">●</span> Live Enablement & Coaching
+      <div class="container hero__inner">
+        <div class="hero__left">
+          <div class="syntax-title">
+            <span class="comment">// Hands-on AI enablement</span>
+            <span class="keyword">const</span> <span class="class">deliver</span> = () =&gt; &lbrace;<br />
+            &nbsp;&nbsp;<span class="class">buildClean</span>();<br />
+            &nbsp;&nbsp;<span class="class">deliverFast</span>();<br />
+            &nbsp;&nbsp;<span class="string">"govern your AI code"</span>;<br />
+            &rbrace;;
           </div>
-          <h1 class="hero__title">
-            Build clean. <span class="kw-magenta">Deliver fast.</span><br />
-            Govern your AI code.
-          </h1>
-          <div class="divider"></div>
-          <p class="hero__description">
-            Your developers are already using AI. The critical challenge is no longer speed, but <span class="kw-cyan">discipline</span>. I help engineering organizations design robust agentic workflows, train developers in AI-assisted craftsmanship, and prevent structural codebase decay.
+          <p class="hero__desc">
+            Your developers are already using AI. The critical challenge is no longer speed, but <span class="kw-red">discipline</span>. I help engineering organizations design robust agentic workflows, train developers in AI-assisted craftsmanship, and prevent structural codebase decay.
           </p>
-          <div class="hero__cta">
-            <a href="#contact" class="btn btn--primary">Get Started</a>
-            <a href="#services" class="btn btn--secondary">Explore Services</a>
+          <div class="hero__ctas">
+            <a href="mailto:alexandre.poitevin.dev@gmail.com" class="btn btn--primary">Request a Teardown</a>
+            <a href="#enablement" class="btn btn--secondary">Explore Services</a>
           </div>
         </div>
-        <div class="hero__visual" style="display: flex; justify-content: center; align-items: center;">
-          <!-- SVG Emblem styled with brand colors -->
-          <svg width="280" height="280" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(var(--shadow-glow-cyan));">
-            <circle cx="100" cy="100" r="80" stroke="var(--brand-cyan)" stroke-width="2" stroke-dasharray="4 8" opacity="0.3" />
-            <circle cx="100" cy="100" r="60" stroke="var(--brand-purple)" stroke-width="1" opacity="0.5" />
-            <polygon points="100,30 160,135 40,135" stroke="var(--brand-red)" stroke-width="2" stroke-linejoin="round" opacity="0.8" />
-            <line x1="100" y1="30" x2="100" y2="170" stroke="var(--brand-cyan)" stroke-width="1.5" opacity="0.7" />
-            <line x1="40" y1="135" x2="160" y2="135" stroke="var(--brand-cyan)" stroke-width="1.5" opacity="0.7" />
-            <circle cx="100" cy="100" r="8" fill="var(--brand-amber)" />
-          </svg>
+
+        <div class="hero__right">
+          <!-- IDE Panel replacing the generic Cheat Sheet -->
+          <div class="ide-window">
+            <div class="ide-window__header">
+              <div class="ide-window__dots">
+                <span class="ide-window__dot" style="background:#ff5f56;"></span>
+                <span class="ide-window__dot" style="background:#ffbd2e;"></span>
+                <span class="ide-window__dot" style="background:#27c93f;"></span>
+              </div>
+              <span>lve-enablement.yaml</span>
+            </div>
+            <div class="ide-window__body">
+              <div class="code-list">
+                <div class="code-line">
+                  <span class="code-line__num">1</span>
+                  <span class="code-line__content"><span class="code-line__key">discipline_checklist:</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="code-line__num">2</span>
+                  <span class="code-line__content">&nbsp;&nbsp;- <span class="code-line__key">reproduce_bug:</span> <span class="code-line__val-red">"red_test_first"</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="code-line__num">3</span>
+                  <span class="code-line__content">&nbsp;&nbsp;- <span class="code-line__key">green_ci_proof:</span> <span class="code-line__val-green">"business_consequence"</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="code-line__num">4</span>
+                  <span class="code-line__content">&nbsp;&nbsp;- <span class="code-line__key">manual_check:</span> <span class="code-line__val-cyan">"automated_sensor"</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="code-line__num">5</span>
+                  <span class="code-line__content">&nbsp;&nbsp;- <span class="code-line__key">in_progress:</span> <span class="code-line__val-amber">"dark_launch_flags"</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="code-line__num">6</span>
+                  <span class="code-line__content">&nbsp;&nbsp;- <span class="code-line__key">human_review:</span> <span class="code-line__val-magenta">"risk_targeted_sampling"</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </header>
 
     <!-- Services / Pillars -->
-    <section id="services" class="section features">
+    <section id="enablement" class="section pillars">
       <div class="container">
-        <h2 style="text-align: center; margin-bottom: 1rem;">How We Work</h2>
-        <p style="text-align: center; margin: 0 auto 3rem auto; max-width: 600px;">
-          Empower your team with clean practices designed for the age of agentic software creation.
-        </p>
-        
-        <div class="features__grid">
-          <div class="card">
-            <span class="pill pill--cyan" style="margin-bottom: 1rem;">Strategy</span>
-            <h3 style="margin: 0.5rem 0 1rem 0;">AI Enablement & Governance</h3>
-            <p style="font-size: var(--text-sm);">
-              Establish continuous quality gates, automated testing practices, and model orchestration guardrails that prevent AI-generated drift.
+        <h2 style="margin-bottom: 3rem; text-align: center;">Technical Enablement Blueprint</h2>
+        <div class="pillars__grid">
+          <div class="pillar-card">
+            <h3 class="pillar-card__title">
+              <span class="kw-cyan">&lt;01&gt;</span> Developer Coaching
+            </h3>
+            <p style="font-size: 0.95rem; line-height: 1.5; color: rgba(232, 250, 249, 0.75);">
+              Train your senior developers and fractional CTOs to master prompt architectures, handle context limits, and use fast local feedback loops.
             </p>
           </div>
-          
-          <div class="card">
-            <span class="pill pill--cyan" style="margin-bottom: 1rem;">Coaching</span>
-            <h3 style="margin: 0.5rem 0 1rem 0;">Hands-on Mentorship</h3>
-            <p style="font-size: var(--text-sm);">
-              Direct coaching for senior developers and fractional CTOs to master prompt architectures, context management, and fast prototyping cycles.
+
+          <div class="pillar-card">
+            <h3 class="pillar-card__title">
+              <span class="kw-red">&lt;02&gt;</span> Continuous Quality Gates
+            </h3>
+            <p style="font-size: 0.95rem; line-height: 1.5; color: rgba(232, 250, 249, 0.75);">
+              Protect your codebase design from AI-generated drift. Integrate custom checkers, automated contract assertions, and test-first rulesets.
             </p>
           </div>
-          
-          <div class="card">
-            <span class="pill pill--red" style="margin-bottom: 1rem;">Action</span>
-            <h3 style="margin: 0.5rem 0 1rem 0;">Workflow Bootstrapping</h3>
-            <p style="font-size: var(--text-sm);">
-              Embed custom tools, local agents, and test-first automation directly into your daily developer environment.
+
+          <div class="pillar-card">
+            <h3 class="pillar-card__title">
+              <span class="kw-amber">&lt;03&gt;</span> Small-Batch Delivery
+            </h3>
+            <p style="font-size: 0.95rem; line-height: 1.5; color: rgba(232, 250, 249, 0.75);">
+              Divide pull requests into tiny vertical slices. Accelerate delivery and review speeds through immediate production integration.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact CTA -->
-    <section id="contact" class="section cta-section">
-      <div class="container cta-section__inner">
-        <h2 class="kw-amber">Accelerate with Vibe Engineering</h2>
-        <p>
-          Ready to scale your developer output without losing architectural control? Let's build a clean, bulletproof execution model for your organization.
-        </p>
-        <a href="mailto:alexandre.poitevin.dev@gmail.com" class="btn btn--primary" style="margin-top: 1.5rem;">
-          Get in Touch
-        </a>
+    <!-- Outcomes / Verification matrix -->
+    <section id="outcomes" class="section outcomes">
+      <div class="container outcomes__grid">
+        <div class="outcomes__left">
+          <h2>Moving from Illusion to Reality</h2>
+          <p style="margin-top: 1.5rem; font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem;">
+            When coding speed spikes, code reviews and quality gates must change format. I help organizations move away from slow manual checks and build high-confidence automated environments.
+          </p>
+          <a href="mailto:alexandre.poitevin.dev@gmail.com" class="btn btn--primary">Let's Discuss Your Context</a>
+        </div>
+
+        <div class="outcomes__right">
+          <div class="outcomes__matrix">
+            <div style="color: var(--brand-teal-muted); margin-bottom: 1.5rem; font-size:0.8rem;">// The Safe & Sustainable Reality</div>
+            <div class="code-list">
+              <div class="code-line">
+                <span class="code-line__num">1</span>
+                <span class="code-line__content"><span class="code-line__key">target_pr_size:</span> <span class="code-line__val-cyan">"<span class="kw-cyan">&lt;200_loc</span>"</span></span>
+              </div>
+              <div class="code-line">
+                <span class="code-line__num">2</span>
+                <span class="code-line__content"><span class="code-line__key">bug_resolution:</span> <span class="code-line__val-red">"red_test_first"</span></span>
+              </div>
+              <div class="code-line">
+                <span class="code-line__num">3</span>
+                <span class="code-line__content"><span class="code-line__key">architecture:</span> <span class="code-line__val-magenta">"strict_design_material"</span></span>
+              </div>
+              <div class="code-line">
+                <span class="code-line__num">4</span>
+                <span class="code-line__content"><span class="code-line__key">validation:</span> <span class="code-line__val-green">"continuous_production_sensors"</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
