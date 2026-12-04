@@ -41,7 +41,7 @@ hero:
     titleLine2: "in Direct DMs for Your Stack"
     items:
       - lead: "Direct 1:1 DMs (text, voice notes & files)"
-        body: "via Discord & WhatsApp — unblock real production issues anytime, no calls required."
+        body: "via Discord & WhatsApp — unblock real production issues anytime."
       - lead: "Custom skills, hooks & agentic workflows"
         body: "designed specifically for your project and architecture."
       - lead: "3h or 6h of flexible 1:1 coaching"
@@ -106,7 +106,7 @@ format:
     - spotlight: true
       tag: "Core Advantage · 1:1 DMs (Discord & WhatsApp)"
       title: "Unlimited 1:1 Async Support (DM)"
-      body: "Direct 1:1 DMs via text messages, voice notes, and file exchanges (not calls) to unblock your current engineering problem. Together we design custom skills, hooks, and agentic workflows built specifically for your project, architecture, and stack."
+      body: "Direct 1:1 DMs via text messages, voice notes, and file exchanges to unblock your current engineering problem. Together we design custom skills, hooks, and agentic workflows built specifically for your project, architecture, and stack."
     - spotlight: false
       tag: "1:1 Deep Work"
       title: "Flexible 1:1 Coaching (3h or 6h)"
@@ -172,7 +172,7 @@ faq:
   title: "Common questions"
   items:
     - question: "What does \"unlimited 1:1 async support\" cover?"
-      answer: "Direct 1:1 DMs on Discord or WhatsApp — text messages, voice notes, and file exchanges (not live calls; live calls use your 1:1 coaching hours). Whenever you hit a blocker on your real codebase, we debug it and build custom skills, hooks, or agentic workflows for your exact stack."
+      answer: "Direct 1:1 DMs on Discord or WhatsApp — text messages, voice notes, and file exchanges. Whenever you hit a blocker on your real codebase, we debug it and build custom skills, hooks, or agentic workflows for your exact stack."
     - question: "When can I use my 1:1 coaching hours?"
       answer: "Anytime during your 3-month or 6-month window — from focused 30–60 minute sessions to deep 90–120 minute working blocks whenever a topic needs live pairing, architecture review, or harness setup."
     - question: "Which coding agents and stacks work?"
