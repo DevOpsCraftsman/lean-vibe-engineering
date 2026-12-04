@@ -79,15 +79,23 @@ import { frontmatter as c } from '../content/coaching.md';
       text-transform: uppercase;
     }
     .phase-card__title {
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       line-height: 1.25;
     }
     .phase-card__pain {
       font-size: 0.92rem;
       color: var(--brand-cyan);
       line-height: 1.45;
-      padding-bottom: 0.75rem;
+      padding-bottom: 0.85rem;
       border-bottom: 1px solid rgba(232, 250, 249, 0.08);
+    }
+    @media (min-width: 961px) {
+      .phase-card__title {
+        min-height: 3.75em;
+      }
+      .phase-card__pain {
+        min-height: 5.2em;
+      }
     }
     .phase-card__list {
       list-style: none;

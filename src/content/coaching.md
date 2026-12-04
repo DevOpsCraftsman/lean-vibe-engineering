@@ -34,20 +34,20 @@ hero:
   titleLine2Suffix: " that keeps it shippable."
   description: "For developers and tech leads who already delegate production code to coding agents — where line-by-line review no longer scales, and timeless engineering discipline must be built into the harness."
   primaryCta: "Book a Discovery Call"
-  secondaryCta: "See Pricing — from €133/mo"
+  secondaryCta: "See Pricing"
   card:
     kicker: "Core Advantage"
-    titleLine1: "Unlimited Async Support"
-    titleLine2: "for Your Exact Stack"
+    titleLine1: "Unlimited 1:1 Async Support"
+    titleLine2: "in Direct DMs for Your Stack"
     items:
-      - lead: "Unblock real production issues anytime"
-        body: "via Discord & WhatsApp — no waiting two weeks for a call."
+      - lead: "Direct 1:1 DMs (text, voice notes & files)"
+        body: "via Discord & WhatsApp — unblock real production issues anytime, no calls required."
       - lead: "Custom skills, hooks & agentic workflows"
         body: "designed specifically for your project and architecture."
       - lead: "3h or 6h of flexible 1:1 coaching"
         body: "+ bi-weekly live open Q&A group sessions."
       - lead: "Living harness updates every week"
-        body: "via private GitHub repos (devopscraft & coaching-skills)."
+        body: "via the private devopscraft harness repository."
     footer: "Not a static video course — a live engineering system evolving every week."
 
 # ── 2. SUPPORTED HARNESSES ───────────────────────────────────
@@ -66,10 +66,10 @@ loop:
   subtitle: "Timeless software engineering principles that worked before AI — packaged into deterministic agent workflows, QA gates, and self-improving loops."
   phases:
     - tag: "Phase 01 · Build Right"
-      title: "Timeless SE + Deterministic Harness"
+      title: "Timeless Software Engineering + Deterministic Harness"
       pain: "Without structure, agents generate coupled code and drift mid-task."
       bullets:
-        - lead: "SE packaged as skills:"
+        - lead: "Software Engineering packaged as skills:"
           body: "Hexagonal & Clean Architecture, SOLID, DDD, double-loop BDD/TDD, Test Pyramid, Continuous Delivery, pipeline design & vertical slices."
         - lead: "Harness, loop & graph engineering:"
           body: "robust plan → implement → verify loops with explicit graph transitions."
@@ -86,17 +86,17 @@ loop:
         - lead: "Post-prod & Immune System:"
           body: "observability, alerting, feature flags, and turning every escaped bug into a permanent defense that kills the entire failure class."
     - tag: "Phase 03 · Self-Improve"
-      title: "Eval / Replay Infra + Operator UX"
-      pain: "Prompt tweaks without replay evals are guesswork; multi-session work burns focus."
+      title: "Eval / Replay Infra + Session Monitoring"
+      pain: "Prompt tweaks without replay evals are guesswork; silent agent drift goes unnoticed."
       bullets:
-        - lead: "Session monitoring & self-learning:"
-          body: "spot abnormal agent loops, drift, or premature stops and turn friction into durable skills or gates."
+        - lead: "Agentic session monitoring:"
+          body: "detect abnormal agent loops, behavioral drift, context decay, and premature stops in real time."
         - lead: "Session replay & evals:"
           body: "copy a real session, slice at the exact failure point, and replay against a new skill or system prompt version."
-        - lead: "Operator UX surfaces:"
-          body: "ongoing experiments with visual session projections, sidecars, and cockpits to stay the architect."
+        - lead: "Self-learning loops:"
+          body: "turn every recurring friction or failure into a durable skill, rule, or mechanical gate."
   ecosystemLead: "Living Ecosystem:"
-  ecosystemBody: "I experiment and ship new skills, hooks, and operator UX workflows every week — members receive every update in real time through Discord and the private repositories."
+  ecosystemBody: "I experiment and ship new skills, hooks, and agentic workflows every week — members receive every update in real time through Discord and the devopscraft harness."
 
 # ── 4. HOW IT WORKS ──────────────────────────────────────────
 format:
@@ -104,9 +104,9 @@ format:
   title: "Designed around your real codebase"
   cards:
     - spotlight: true
-      tag: "Core Advantage · Discord & WhatsApp"
-      title: "Unlimited Asynchronous Support"
-      body: "Message anytime to move forward on your current engineering blocker. Together we design custom skills, hooks, and agentic workflows built specifically for your project, architecture, and stack."
+      tag: "Core Advantage · 1:1 DMs (Discord & WhatsApp)"
+      title: "Unlimited 1:1 Async Support (DM)"
+      body: "Direct 1:1 DMs via text messages, voice notes, and file exchanges (not calls) to unblock your current engineering problem. Together we design custom skills, hooks, and agentic workflows built specifically for your project, architecture, and stack."
     - spotlight: false
       tag: "1:1 Deep Work"
       title: "Flexible 1:1 Coaching (3h or 6h)"
@@ -117,8 +117,8 @@ format:
       body: "1-hour live session every two weeks in open Q&A format. Anyone can bring questions, real production cases, or workflow demos to unpack together."
     - spotlight: false
       tag: "Private Discord + GitHub"
-      title: "Community & Living Repositories"
-      body: "Dedicated Discord channels for anytime Q&A, plus continuous GitHub access to devopscraft and coaching-skills as new capabilities ship weekly."
+      title: "Community & Living Harness"
+      body: "Dedicated Discord channels for anytime Q&A, plus continuous GitHub access to the devopscraft harness as new capabilities ship weekly."
 
 # ── 5. CALIBRATION ───────────────────────────────────────────
 calibration:
@@ -156,14 +156,14 @@ pricing:
       diffBody: "— usable anytime over 6 months."
   sharedTitle: "Included in both options"
   sharedItems:
-    - lead: "Unlimited async support"
-      body: "via Discord & WhatsApp (custom skills, hooks & workflows for your stack)"
+    - lead: "Unlimited 1:1 async support (DM)"
+      body: "via Discord & WhatsApp — text, voice notes & file exchanges (custom skills, hooks & workflows for your stack)"
     - lead: "1-hour live group session every 2 weeks"
       body: "(open Q&A)"
     - lead: "Private Discord community"
       body: "& dedicated Q&A channels"
     - lead: "Continuous weekly updates"
-      body: "to devopscraft & coaching-skills repos + ongoing experiments"
+      body: "to the devopscraft harness + ongoing experiments"
   ctaLabel: "Book a Discovery Call"
 
 # ── 7. FAQ ───────────────────────────────────────────────────
@@ -171,8 +171,8 @@ faq:
   tag: "FAQ"
   title: "Common questions"
   items:
-    - question: "What does \"unlimited async support\" cover?"
-      answer: "Whenever you hit a blocker on your real codebase, message on Discord or WhatsApp. We debug the issue and build custom skills, hooks, or agentic workflows for your exact project and stack."
+    - question: "What does \"unlimited 1:1 async support\" cover?"
+      answer: "Direct 1:1 DMs on Discord or WhatsApp — text messages, voice notes, and file exchanges (not live calls; live calls use your 1:1 coaching hours). Whenever you hit a blocker on your real codebase, we debug it and build custom skills, hooks, or agentic workflows for your exact stack."
     - question: "When can I use my 1:1 coaching hours?"
       answer: "Anytime during your 3-month or 6-month window — split into focused 30–60 minute sessions whenever you need live pairing, architecture review, or harness setup."
     - question: "Which coding agents and stacks work?"
