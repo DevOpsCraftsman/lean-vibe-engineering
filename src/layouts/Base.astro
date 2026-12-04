@@ -1,0 +1,95 @@
+---
+import '../styles/global.css';
+
+interface NavLink {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  navLinks: NavLink[];
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = '/',
+  navLinks,
+  ctaLabel = 'Book a Discovery Call',
+  ctaHref = 'https://cal.com/alexandre-poitevin/meeting-vip',
+} = Astro.props;
+
+const siteUrl = 'https://lean-vibe-engineering.com';
+const canonicalUrl = `${siteUrl}${canonicalPath}`;
+const isExternalCta = ctaHref.startsWith('http');
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lean Vibe Engineering" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <slot name="head" />
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="container nav__inner">
+        <a href="/" class="nav__logo">
+          <span class="nav__logo-name">Alexandre Poitevin</span>
+          <span class="nav__logo-brand">Lean Vibe Engineering</span>
+        </a>
+        <ul class="nav__links">
+          {navLinks.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+          <li>
+            <a
+              href={ctaHref}
+              class="btn btn--primary"
+              style="padding: 0.45rem 1.05rem;"
+              target={isExternalCta ? '_blank' : undefined}
+              rel={isExternalCta ? 'noopener noreferrer' : undefined}
+            >
+              {ctaLabel}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <slot />
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span>© {new Date().getFullYear()} Alexandre Poitevin — Lean Vibe Engineering</span>
+        <span>
+          <a href="/">Home</a> ·
+          <a href="/coaching">Coaching &amp; Discord</a> ·
+          <a href="https://cal.com/alexandre-poitevin/meeting-vip" target="_blank" rel="noopener noreferrer">Cal.com</a> ·
+          <a href="https://wa.me/33759654344" target="_blank" rel="noopener noreferrer">WhatsApp</a> ·
+          <a href="mailto:devops.craftsman@gmail.com">devops.craftsman@gmail.com</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

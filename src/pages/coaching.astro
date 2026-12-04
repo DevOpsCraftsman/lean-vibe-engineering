@@ -1,755 +1,650 @@
 ---
-import '../styles/global.css';
+import Base from '../layouts/Base.astro';
+
 const title = "Private Coaching & Discord Community | Lean Vibe Engineering";
-const description = "Master timeless software engineering packaged for coding agents, deterministic hooks, adversarial QA, and session replay evals — with unlimited async support for your exact stack.";
+const description = "Timeless software engineering packaged for coding agents, deterministic hooks, adversarial QA, and session-replay evals — with unlimited async support for your exact stack.";
 
 const calUrl = "https://cal.com/alexandre-poitevin/meeting-vip";
 const whatsappUrl = "https://wa.me/33759654344";
 const emailUrl = "mailto:devops.craftsman@gmail.com";
+
+const navLinks = [
+  { href: "#system", label: "The Loop" },
+  { href: "#format", label: "How It Works" },
+  { href: "#pricing", label: "Pricing" },
+  { href: "#faq", label: "FAQ" },
+];
 ---
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <style>
-      /* ── HERO SECTION ── */
-      .hero {
-        padding: 9rem 0 5rem 0;
-        border-bottom: 1.5px solid rgba(232, 250, 249, 0.08);
-      }
-      .hero__inner {
-        display: grid;
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 3.5rem;
-        align-items: center;
-      }
-      @media (max-width: 960px) {
-        .hero__inner { grid-template-columns: 1fr; gap: 2.5rem; }
-      }
-      .hero__tag {
-        font-family: var(--font-mono);
-        color: var(--brand-amber);
-        font-size: 0.85rem;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        margin-bottom: 1rem;
-      }
-      .hero__title {
-        font-size: clamp(2.2rem, 4.5vw, 3.6rem);
-        line-height: 1.12;
-        margin-bottom: 1.5rem;
-      }
-      .hero__desc {
-        font-size: 1.1rem;
-        line-height: 1.6;
-        margin-bottom: 1.75rem;
-      }
-      .hero__pills {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.65rem;
-        margin-bottom: 2.25rem;
-      }
-      .pill {
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-        padding: 0.4rem 0.75rem;
-        border-radius: var(--radius-full);
-        background: var(--panel);
-        border: 1px solid rgba(37, 175, 208, 0.35);
-        color: var(--brand-cyan);
-      }
-      .hero__ctas {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1rem;
-      }
+<Base
+  title={title}
+  description={description}
+  canonicalPath="/coaching"
+  navLinks={navLinks}
+  ctaLabel="Book a Discovery Call"
+  ctaHref={calUrl}
+>
+  <style slot="head">
+    /* ── PROOF STRIP (Calm) ── */
+    .proof-strip {
+      border-bottom: 1.5px solid rgba(232, 250, 249, 0.08);
+      background: rgba(12, 45, 50, 0.35);
+    }
+    .proof-strip__grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.25rem;
+      text-align: center;
+    }
+    @media (max-width: 900px) {
+      .proof-strip__grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .proof-stat {
+      padding: 0.75rem 0.5rem;
+    }
+    .proof-stat__num {
+      font-family: var(--font-mono);
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--brand-cyan);
+      line-height: 1.1;
+    }
+    .proof-stat__label {
+      font-size: 0.85rem;
+      color: rgba(232, 250, 249, 0.75);
+      margin-top: 0.35rem;
+    }
 
-      /* ── HERO RIGHT CARD ── */
-      .sheet {
-        background: var(--panel);
-        border: 1.5px solid rgba(79, 17, 127, 0.55);
-        border-radius: var(--radius-lg);
-        padding: 2rem;
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-      }
-      .sheet__header {
-        border-bottom: 1.5px solid rgba(232, 250, 249, 0.1);
-        padding-bottom: 1.1rem;
-        margin-bottom: 1.25rem;
-      }
-      .sheet__kicker {
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        color: var(--brand-cyan);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        margin-bottom: 0.4rem;
-      }
-      .sheet__title {
-        font-size: 1.35rem;
-        font-weight: 800;
-        line-height: 1.2;
-      }
-      .sheet__group {
-        margin-bottom: 1.25rem;
-      }
-      .sheet__group-label {
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        margin-bottom: 0.6rem;
-      }
-      .sheet__list {
-        display: flex;
-        flex-direction: column;
-        gap: 0.65rem;
-        list-style: none;
-      }
-      .sheet__item {
-        display: flex;
-        gap: 0.65rem;
-        font-size: 0.92rem;
-        line-height: 1.4;
-        color: rgba(232, 250, 249, 0.85);
-      }
-      .sheet__footer {
-        font-size: 0.82rem;
-        color: rgba(232, 250, 249, 0.65);
-        margin-top: 1.25rem;
-        padding-top: 1rem;
-        border-top: 1px solid rgba(232, 250, 249, 0.08);
-      }
+    /* ── 3-PHASE LOOP (Supporting) ── */
+    .phase__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+    @media (max-width: 960px) {
+      .phase__grid { grid-template-columns: 1fr; }
+    }
+    .phase-card {
+      background: var(--panel);
+      border: 1.5px solid rgba(232, 250, 249, 0.08);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: border-color var(--transition-base), transform var(--transition-base);
+    }
+    .phase-card:hover {
+      border-color: var(--brand-purple);
+      transform: translateY(-2px);
+    }
+    .phase-card__tag {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--brand-amber);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .phase-card__title {
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+    .phase-card__pain {
+      font-size: 0.92rem;
+      color: var(--brand-cyan);
+      line-height: 1.45;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(232, 250, 249, 0.08);
+    }
+    .phase-card__list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .phase-card__list li {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: rgba(232, 250, 249, 0.8);
+      padding-left: 1rem;
+      position: relative;
+    }
+    .phase-card__list li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--brand-cyan);
+      font-weight: 700;
+    }
+    .ecosystem-bar {
+      margin-top: 2rem;
+      padding: 1.1rem 1.5rem;
+      border-left: 3px solid var(--brand-amber);
+      background: rgba(12, 45, 50, 0.55);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-size: 0.95rem;
+      color: rgba(232, 250, 249, 0.88);
+    }
 
-      /* ── SECTION HEADERS ── */
-      .section-head {
-        text-align: center;
-        max-width: 720px;
-        margin: 0 auto 3.5rem auto;
-      }
-      .section-head__tag {
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--brand-cyan);
-        margin-bottom: 0.75rem;
-      }
-      .section-head p {
-        margin-top: 1rem;
-        font-size: 1.05rem;
-      }
+    /* ── HOW IT WORKS 2x2 (Supporting) ── */
+    .format {
+      border-top: 1.5px solid rgba(232, 250, 249, 0.08);
+    }
+    .format__grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.75rem;
+    }
+    @media (max-width: 780px) {
+      .format__grid { grid-template-columns: 1fr; }
+    }
+    .format-card {
+      background: var(--panel);
+      border: 1.5px solid rgba(232, 250, 249, 0.08);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+    }
+    .format-card--spotlight {
+      border-color: var(--brand-cyan);
+      background: linear-gradient(135deg, rgba(12, 45, 50, 0.95), rgba(79, 17, 127, 0.22));
+    }
+    .format-card__tag {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--brand-amber);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.6rem;
+    }
+    .format-card--spotlight .format-card__tag {
+      color: var(--brand-cyan);
+    }
+    .format-card h3 {
+      margin-bottom: 0.75rem;
+      font-size: 1.25rem;
+    }
+    .format-card p {
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
 
-      /* ── FIT / NOT FIT ── */
-      .fit {
-        border-bottom: 1.5px solid rgba(232, 250, 249, 0.08);
-      }
-      .fit__grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 2rem;
-      }
-      @media (max-width: 800px) {
-        .fit__grid { grid-template-columns: 1fr; }
-      }
-      .fit-card {
-        background: var(--panel);
-        border-radius: var(--radius-lg);
-        padding: 2rem;
-        border: 1.5px solid rgba(232, 250, 249, 0.08);
-      }
-      .fit-card--yes { border-color: rgba(139, 208, 65, 0.35); }
-      .fit-card--no  { border-color: rgba(226, 41, 77, 0.35); }
-      .fit-card h3 {
-        margin-bottom: 1.25rem;
-        font-size: 1.25rem;
-      }
-      .fit-card ul {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 0.9rem;
-      }
-      .fit-card li {
-        display: flex;
-        gap: 0.75rem;
-        font-size: 0.96rem;
-        color: rgba(232, 250, 249, 0.82);
-        line-height: 1.45;
-      }
+    /* ── CALIBRATION FIT / NOT FIT (Calm) ── */
+    .fit {
+      border-top: 1.5px solid rgba(232, 250, 249, 0.08);
+      border-bottom: 1.5px solid rgba(232, 250, 249, 0.08);
+    }
+    .fit__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+    }
+    @media (max-width: 800px) {
+      .fit__grid { grid-template-columns: 1fr; }
+    }
+    .fit-card {
+      background: var(--panel);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      border: 1.5px solid rgba(232, 250, 249, 0.08);
+    }
+    .fit-card--yes { border-color: rgba(139, 208, 65, 0.35); }
+    .fit-card--no  { border-color: rgba(226, 41, 77, 0.35); }
+    .fit-card h3 {
+      margin-bottom: 1.1rem;
+      font-size: 1.2rem;
+    }
+    .fit-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .fit-card li {
+      display: flex;
+      gap: 0.75rem;
+      font-size: 0.94rem;
+      color: rgba(232, 250, 249, 0.82);
+      line-height: 1.45;
+    }
 
-      /* ── 6-LAYER SYSTEM ── */
-      .system {
-        border-bottom: 1.5px solid rgba(232, 250, 249, 0.08);
-      }
-      .system__grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.75rem;
-      }
-      @media (max-width: 1000px) {
-        .system__grid { grid-template-columns: repeat(2, 1fr); }
-      }
-      @media (max-width: 680px) {
-        .system__grid { grid-template-columns: 1fr; }
-      }
-      .layer-card {
-        background: var(--panel);
-        border: 1.5px solid rgba(232, 250, 249, 0.08);
-        border-radius: var(--radius-lg);
-        padding: 2rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.9rem;
-        transition: border-color var(--transition-base), transform var(--transition-base);
-      }
-      .layer-card:hover {
-        border-color: var(--brand-purple);
-        transform: translateY(-2px);
-      }
-      .layer-card__num {
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        font-weight: 700;
-        color: var(--brand-cyan);
-        letter-spacing: 0.06em;
-      }
-      .layer-card__title {
-        font-size: 1.22rem;
-        line-height: 1.25;
-      }
-      .layer-card__list {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 0.6rem;
-        margin-top: 0.25rem;
-      }
-      .layer-card__list li {
-        font-size: 0.92rem;
-        line-height: 1.45;
-        color: rgba(232, 250, 249, 0.78);
-        padding-left: 1rem;
-        position: relative;
-      }
-      .layer-card__list li::before {
-        content: "›";
-        position: absolute;
-        left: 0;
-        color: var(--brand-amber);
-        font-weight: 700;
-      }
-      .system__note {
-        margin-top: 2.5rem;
-        padding: 1.25rem 1.75rem;
-        background: rgba(79, 17, 127, 0.16);
-        border: 1.5px solid rgba(79, 17, 127, 0.55);
-        border-radius: var(--radius-md);
-        text-align: center;
-        font-size: 0.98rem;
-        color: var(--ink);
-      }
+    /* ── PRICING (Dominant, full 1100px width) ── */
+    .pricing__grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+    @media (max-width: 780px) {
+      .pricing__grid { grid-template-columns: 1fr; }
+    }
+    .price-card {
+      background: var(--panel);
+      border: 1.5px solid rgba(232, 250, 249, 0.14);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .price-card--featured {
+      border-color: var(--brand-cyan);
+      box-shadow: 0 12px 32px rgba(37, 175, 208, 0.12);
+    }
+    .price-card__badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-sm);
+      margin-bottom: 1rem;
+    }
+    .price-card__badge--std {
+      background: rgba(232, 250, 249, 0.08);
+      color: var(--ink);
+    }
+    .price-card__badge--featured {
+      background: var(--brand-cyan);
+      color: var(--bg);
+    }
+    .price-card__row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.9rem;
+      margin: 0.25rem 0 0.5rem 0;
+    }
+    .price-card__amount {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .price-card__monthly {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      color: var(--brand-amber);
+      font-weight: 600;
+    }
+    .price-card__period {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--brand-cyan);
+      margin-bottom: 1.5rem;
+    }
+    .price-card__list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .price-card__list li {
+      display: flex;
+      gap: 0.75rem;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      color: rgba(232, 250, 249, 0.86);
+    }
+    .price-card__cta {
+      width: 100%;
+      justify-content: center;
+      padding: 0.95rem 1.5rem;
+      font-size: 0.95rem;
+    }
 
-      /* ── FORMAT / HOW IT WORKS ── */
-      .format {
-        border-bottom: 1.5px solid rgba(232, 250, 249, 0.08);
-      }
-      .spotlight {
-        background: linear-gradient(135deg, rgba(12, 45, 50, 0.95), rgba(79, 17, 127, 0.25));
-        border: 1.5px solid var(--brand-cyan);
-        border-radius: var(--radius-lg);
-        padding: 2.5rem;
-        margin-bottom: 2rem;
-      }
-      .spotlight__badge {
-        display: inline-block;
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        background: var(--brand-cyan);
-        color: var(--bg);
-        padding: 0.3rem 0.75rem;
-        border-radius: var(--radius-sm);
-        margin-bottom: 1rem;
-      }
-      .spotlight h3 {
-        font-size: 1.65rem;
-        margin-bottom: 0.85rem;
-      }
-      .spotlight p {
-        font-size: 1.05rem;
-        color: rgba(232, 250, 249, 0.88);
-        max-width: 860px;
-      }
-      .format__grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.75rem;
-      }
-      @media (max-width: 900px) {
-        .format__grid { grid-template-columns: 1fr; }
-      }
-      .format-card {
-        background: var(--panel);
-        border: 1.5px solid rgba(232, 250, 249, 0.08);
-        border-radius: var(--radius-lg);
-        padding: 2rem;
-      }
-      .format-card__tag {
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-        color: var(--brand-amber);
-        font-weight: 700;
-        text-transform: uppercase;
-        margin-bottom: 0.65rem;
-      }
-      .format-card h3 {
-        margin-bottom: 0.75rem;
-        font-size: 1.25rem;
-      }
-      .format-card p {
-        font-size: 0.95rem;
-        line-height: 1.55;
-      }
+    /* ── FAQ (Calm) ── */
+    .faq {
+      border-top: 1.5px solid rgba(232, 250, 249, 0.08);
+    }
+    .faq__grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    @media (max-width: 780px) {
+      .faq__grid { grid-template-columns: 1fr; }
+    }
+    .faq-item {
+      background: var(--panel);
+      border: 1.5px solid rgba(232, 250, 249, 0.08);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+    }
+    .faq-item h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+      color: var(--ink);
+    }
+    .faq-item p {
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
 
-      /* ── PRICING ── */
-      .pricing {
-        border-bottom: 1.5px solid rgba(232, 250, 249, 0.08);
-      }
-      .pricing__grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 2rem;
-        max-width: 920px;
-        margin: 0 auto;
-      }
-      @media (max-width: 780px) {
-        .pricing__grid { grid-template-columns: 1fr; }
-      }
-      .price-card {
-        background: var(--panel);
-        border: 1.5px solid rgba(232, 250, 249, 0.12);
-        border-radius: var(--radius-lg);
-        padding: 2.5rem;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 2rem;
-      }
-      .price-card--featured {
-        border-color: var(--brand-red);
-        box-shadow: 0 12px 32px rgba(226, 41, 77, 0.12);
-      }
-      .price-card__badge {
-        display: inline-block;
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        padding: 0.25rem 0.7rem;
-        border-radius: var(--radius-sm);
-        margin-bottom: 1rem;
-      }
-      .price-card__badge--std {
-        background: rgba(37, 175, 208, 0.15);
-        color: var(--brand-cyan);
-      }
-      .price-card__badge--featured {
-        background: var(--brand-red);
-        color: #fff;
-      }
-      .price-card__amount {
-        font-size: 3rem;
-        font-weight: 800;
-        line-height: 1;
-        margin: 0.5rem 0;
-        color: var(--ink);
-      }
-      .price-card__period {
-        font-family: var(--font-mono);
-        font-size: 0.9rem;
-        color: var(--brand-cyan);
-        margin-bottom: 1.5rem;
-      }
-      .price-card__list {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 0.85rem;
-      }
-      .price-card__list li {
-        display: flex;
-        gap: 0.75rem;
-        font-size: 0.95rem;
-        line-height: 1.45;
-        color: rgba(232, 250, 249, 0.85);
-      }
-      .price-card__cta {
-        width: 100%;
-        justify-content: center;
-        padding: 0.95rem 1.5rem;
-        font-size: 0.95rem;
-      }
+    /* ── DIRECT CONTACT (Calm) ── */
+    .contact-band__box {
+      background: var(--panel);
+      border: 1.5px solid rgba(79, 17, 127, 0.5);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+    .contact-band__box p {
+      max-width: 580px;
+      margin: 0.75rem auto 1.75rem auto;
+      font-size: 1rem;
+    }
+    .contact-band__actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+  </style>
 
-      /* ── CONTACT BAND ── */
-      .contact-band {
-        text-align: center;
-      }
-      .contact-band__box {
-        background: var(--panel);
-        border: 1.5px solid rgba(79, 17, 127, 0.5);
-        border-radius: var(--radius-lg);
-        padding: 3.5rem 2rem;
-      }
-      .contact-band__box p {
-        max-width: 620px;
-        margin: 1rem auto 2rem auto;
-        font-size: 1.05rem;
-      }
-      .contact-band__actions {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 1rem;
-      }
-
-      /* ── FOOTER ── */
-      .footer {
-        padding: 3rem 0;
-        background: #02080a;
-        border-top: 1.5px solid rgba(232, 250, 249, 0.05);
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        color: rgba(232, 250, 249, 0.55);
-      }
-      .footer__inner {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1rem;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .footer a {
-        color: var(--brand-cyan);
-        text-decoration: none;
-      }
-      .footer a:hover {
-        text-decoration: underline;
-      }
-
-      @media (max-width: 720px) {
-        .nav__links li:not(:last-child) { display: none; }
-      }
-    </style>
-  </head>
-  <body>
-    <!-- Top Navigation -->
-    <nav class="nav">
-      <div class="container nav__inner">
-        <a href="/" class="nav__logo">
-          <span class="nav__logo-name">Alexandre Poitevin</span>
-          <span class="nav__logo-brand">Lean Vibe Engineering</span>
-        </a>
-        <ul class="nav__links">
-          <li><a href="#system">The System</a></li>
-          <li><a href="#format">How It Works</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li><a href={calUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary" style="padding: 0.45rem 1.05rem;">Book a Call</a></li>
-        </ul>
-      </div>
-    </nav>
-
-    <!-- 1. Hero Section -->
-    <header class="hero">
-      <div class="container hero__inner">
-        <div>
-          <div class="hero__tag">Private Coaching &amp; Discord Community</div>
-          <h1 class="hero__title">
-            Your AI already writes the code.<br />
-            Build the <span class="kw-red">engineering harness</span> that keeps it shippable.
-          </h1>
-          <p class="hero__desc">
-            For developers and tech leads who already delegate production code to coding agents — and want timeless software engineering discipline, deterministic guardrails, and a living system that evolves every week.
-          </p>
-          <div class="hero__pills">
-            <span class="pill">93+ distributed skills</span>
-            <span class="pill">70+ mechanical hooks</span>
-            <span class="pill">Claude Code · Codex · OpenCode · Antigravity</span>
-            <span class="pill">Updated weekly</span>
-          </div>
-          <div class="hero__ctas">
-            <a href={calUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary">Book a Discovery Call</a>
-            <a href="#system" class="btn btn--secondary">Explore the 6-Layer System</a>
-          </div>
-        </div>
-
-        <div>
-          <div class="sheet">
-            <div class="sheet__header">
-              <div class="sheet__kicker">What you actually get</div>
-              <div class="sheet__title">Not a static course.<br />A living engineering harness.</div>
-            </div>
-
-            <div class="sheet__group">
-              <div class="sheet__group-label kw-red">What this is NOT</div>
-              <ul class="sheet__list">
-                <li class="sheet__item"><span>✕</span><span>Beginner "how to let AI write code" intros</span></li>
-                <li class="sheet__item"><span>✕</span><span>Fragile copy-paste prompt templates that rot in a week</span></li>
-              </ul>
-            </div>
-
-            <div class="sheet__group">
-              <div class="sheet__group-label kw-green">What this IS</div>
-              <ul class="sheet__list">
-                <li class="sheet__item"><span class="kw-cyan">✓</span><span>Timeless SE fundamentals packaged into agent-ready skills</span></li>
-                <li class="sheet__item"><span class="kw-cyan">✓</span><span>Deterministic hooks, adversarial QA &amp; session-replay evals</span></li>
-                <li class="sheet__item"><span class="kw-cyan">✓</span><span>Unlimited async support to build custom harnesses for <strong>your stack</strong></span></li>
-              </ul>
-            </div>
-
-            <div class="sheet__footer">
-              Built from daily production use — every week's experiments land directly in the private repos.
-            </div>
-          </div>
+  <!-- 1. Hero (Dominant) -->
+  <header class="hero">
+    <div class="container hero__inner">
+      <div>
+        <div class="hero__tag">Private Coaching &amp; Discord Community</div>
+        <h1 class="hero__title">
+          Your AI already writes the code.<br />
+          Build the <span class="kw-red">engineering harness</span> that keeps it shippable.
+        </h1>
+        <p class="hero__desc">
+          For developers and tech leads who already delegate production code to coding agents — where line-by-line review no longer scales, and timeless engineering discipline must be built into the harness.
+        </p>
+        <div class="hero__ctas">
+          <a href={calUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary">Book a Discovery Call</a>
+          <a href="#pricing" class="btn btn--secondary">See Pricing — from €133/mo</a>
         </div>
       </div>
-    </header>
 
-    <!-- 2. Who This Is For / Not For -->
-    <section class="section fit">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head__tag">Calibration</div>
-          <h2>Built for engineers who already ship with AI</h2>
-        </div>
-        <div class="fit__grid">
-          <div class="fit-card fit-card--yes">
-            <h3 class="kw-green">This is for you if…</h3>
-            <ul>
-              <li><span class="kw-green">✓</span><span>Agents already write most of your code, and line-by-line review no longer scales.</span></li>
-              <li><span class="kw-green">✓</span><span>You want timeless software engineering rigor (architecture, testing, CD) enforced mechanically.</span></li>
-              <li><span class="kw-green">✓</span><span>You want hands-on help wiring custom skills, hooks, and workflows onto your own repository.</span></li>
-            </ul>
-          </div>
-          <div class="fit-card fit-card--no">
-            <h3 class="kw-red">This is NOT for you if…</h3>
-            <ul>
-              <li><span class="kw-red">✕</span><span>You are still debating whether to let AI touch production code.</span></li>
-              <li><span class="kw-red">✕</span><span>You are looking for a passive video playlist or generic prompt hacks without engineering discipline.</span></li>
-              <li><span class="kw-red">✕</span><span>You want someone to write code for you instead of building your own leverage system.</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. The 6-Layer System -->
-    <section id="system" class="section system">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head__tag">The Architecture</div>
-          <h2>The 6-Layer Lean Vibe Engineering System</h2>
-          <p>
-            Software engineering principles that worked before AI — and make coding agents reliable after. Every layer is backed by concrete skills, hooks, and workflows inside the harness.
-          </p>
-        </div>
-
-        <div class="system__grid">
-          <article class="layer-card">
-            <span class="layer-card__num">LAYER 01</span>
-            <h3 class="layer-card__title">Timeless Software Engineering, Packaged for Agents</h3>
-            <ul class="layer-card__list">
-              <li>Hexagonal &amp; Clean Architecture, SOLID principles, DDD, and decoupling for testability.</li>
-              <li>Double-loop BDD/TDD, executable specs, Test Pyramid, and eliminating hollow assertions.</li>
-              <li>Continuous Delivery, deployment pipeline design, vertical slices, and quality ratchets.</li>
-            </ul>
-          </article>
-
-          <article class="layer-card">
-            <span class="layer-card__num">LAYER 02</span>
-            <h3 class="layer-card__title">Harness, Loop &amp; Graph Engineering</h3>
-            <ul class="layer-card__list">
-              <li>Robust agentic workflows (<code>plan → implement → verify</code>) that don't drift mid-flight.</li>
-              <li>Deterministic behavior with 70+ mechanical hooks that block bad moves by construction.</li>
-              <li>Cross-harness &amp; cross-model collaboration (Claude Code, Codex, OpenCode, Antigravity).</li>
-            </ul>
-          </article>
-
-          <article class="layer-card">
-            <span class="layer-card__num">LAYER 03</span>
-            <h3 class="layer-card__title">Adversarial Review &amp; Agentic QA</h3>
-            <ul class="layer-card__list">
-              <li>Calibrated adversarial agentic reviews to catch ghost code, facade tests, and blind spots.</li>
-              <li>Agentic QA &amp; exploratory testing: tracer bullets, business coherence, UI state modeling.</li>
-              <li>Keeping understanding debt under control without reading every generated line.</li>
-            </ul>
-          </article>
-
-          <article class="layer-card">
-            <span class="layer-card__num">LAYER 04</span>
-            <h3 class="layer-card__title">Post-Prod &amp; "Production Immune System"</h3>
-            <ul class="layer-card__list">
-              <li>Observability, monitoring, alerting, SLOs, feature flags, and fast remediation.</li>
-              <li>Production Immune System: turning every escaped bug into a permanent defense.</li>
-              <li>Eliminating whole classes of regressions instead of patching one symptom at a time.</li>
-            </ul>
-          </article>
-
-          <article class="layer-card">
-            <span class="layer-card__num">LAYER 05</span>
-            <h3 class="layer-card__title">Self-Improving Harness &amp; Eval / Replay Infra</h3>
-            <ul class="layer-card__list">
-              <li>Agentic session monitoring to detect abnormal loops, drift, and premature stops.</li>
-              <li>Session replay &amp; evals: copy a real session, slice at the failure point, replay with a new skill or system prompt.</li>
-              <li>Self-learning loops that turn daily friction into durable skills, rules, or gates.</li>
-            </ul>
-          </article>
-
-          <article class="layer-card">
-            <span class="layer-card__num">LAYER 06</span>
-            <h3 class="layer-card__title">Operator UX &amp; Visual Control Surfaces</h3>
-            <ul class="layer-card__list">
-              <li>Continuous UX experiments: visual session projections, sidecars, dashboards, QA cockpits.</li>
-              <li>Structuring multi-session workflows so you stay the architect — never a full-time babysitter.</li>
-            </ul>
-          </article>
-        </div>
-
-        <div class="system__note">
-          <span class="kw-amber">Living Ecosystem:</span> I experiment and ship new skills, hooks, and operator workflows every week — members get every update directly through the private repositories and Discord.
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. How It Works -->
-    <section id="format" class="section format">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head__tag">How It Works</div>
-          <h2>Built around your real codebase and current blockers</h2>
-        </div>
-
-        <div class="spotlight">
-          <span class="spotlight__badge">Core Advantage</span>
-          <h3>Unlimited Asynchronous Support (Discord &amp; WhatsApp)</h3>
-          <p>
-            Don't wait two weeks for a scheduled call when you're stuck today. Message anytime on Discord or WhatsApp to move forward on your current engineering problem — and we design <strong>custom skills, hooks, and agentic workflows tailored specifically to your project, architecture, and stack</strong>.
-          </p>
-        </div>
-
-        <div class="format__grid">
-          <div class="format-card">
-            <div class="format-card__tag">1:1 Deep Work</div>
-            <h3>Flexible 1:1 Coaching</h3>
-            <p>
-              <strong>3 hours</strong> (3-month plan) or <strong>6 hours</strong> (6-month plan), usable whenever you need them — for architecture reviews, pairing on tricky refactors, or wiring your custom harness.
-            </p>
-          </div>
-
-          <div class="format-card">
-            <div class="format-card__tag">Every 2 Weeks</div>
-            <h3>Bi-Weekly Live Group Sessions</h3>
-            <p>
-              1-hour live session every two weeks. Open format: anyone can bring questions, real production cases, or agentic workflows to unpack and debug together.
-            </p>
-          </div>
-
-          <div class="format-card">
-            <div class="format-card__tag">Private Discord + GitHub</div>
-            <h3>Community &amp; Living Repos</h3>
-            <p>
-              Dedicated Discord channels to ask questions anytime, plus continuous access to the private <code>devopscraft</code> and <code>coaching-skills</code> repositories with weekly updates.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Pricing -->
-    <section id="pricing" class="section pricing">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head__tag">Membership</div>
-          <h2>Simple, transparent access</h2>
-          <p>Both plans include full private Discord access, unlimited async support, bi-weekly group sessions, and continuous harness updates.</p>
-        </div>
-
-        <div class="pricing__grid">
-          <div class="price-card">
+      <div>
+        <div class="sheet">
+          <div class="sheet__header">
             <div>
-              <span class="price-card__badge price-card__badge--std">3-Month Access</span>
+              <div class="sheet__kicker">Core Advantage</div>
+              <div class="sheet__title">Unlimited Async Support<br />for Your Exact Stack</div>
+            </div>
+          </div>
+          <ul class="sheet__list">
+            <li class="sheet__item">
+              <span class="sheet__box">✓</span>
+              <span><strong>Unblock real production issues anytime</strong> via Discord &amp; WhatsApp — no waiting two weeks for a call.</span>
+            </li>
+            <li class="sheet__item">
+              <span class="sheet__box">✓</span>
+              <span><strong>Custom skills, hooks &amp; agentic workflows</strong> designed specifically for your project and architecture.</span>
+            </li>
+            <li class="sheet__item">
+              <span class="sheet__box">✓</span>
+              <span><strong>3h or 6h of flexible 1:1 coaching</strong> + bi-weekly live open Q&amp;A group sessions.</span>
+            </li>
+            <li class="sheet__item">
+              <span class="sheet__box">✓</span>
+              <span><strong>Living harness updates every week</strong> via private GitHub repos (<code>devopscraft</code> &amp; <code>coaching-skills</code>).</span>
+            </li>
+          </ul>
+          <div class="sheet__footer">
+            Not a static video course — a live engineering system evolving every week.
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Verified Harness Proof Strip (Calm) -->
+  <section class="section--calm proof-strip" aria-label="Verified harness scale">
+    <div class="container proof-strip__grid">
+      <div class="proof-stat">
+        <div class="proof-stat__num">93</div>
+        <div class="proof-stat__label"><code>devopscraft</code> skills</div>
+      </div>
+      <div class="proof-stat">
+        <div class="proof-stat__num">171</div>
+        <div class="proof-stat__label">total harness skills</div>
+      </div>
+      <div class="proof-stat">
+        <div class="proof-stat__num">72</div>
+        <div class="proof-stat__label">mechanical hooks</div>
+      </div>
+      <div class="proof-stat">
+        <div class="proof-stat__num">30+</div>
+        <div class="proof-stat__label">automated integrity checks</div>
+      </div>
+      <div class="proof-stat">
+        <div class="proof-stat__num">4</div>
+        <div class="proof-stat__label">harnesses (Claude · Codex · OpenCode · Antigravity)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. The 3-Phase Loop (Supporting) -->
+  <section id="system" class="section--supporting">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__tag">The Engineering Loop</div>
+        <h2>Prevent → Detect → Improve Automatically</h2>
+        <p>
+          Timeless software engineering principles that worked before AI — packaged into deterministic agent workflows, QA gates, and self-improving loops.
+        </p>
+      </div>
+
+      <div class="phase__grid">
+        <article class="phase-card">
+          <span class="phase-card__tag">Phase 01 · Build Right</span>
+          <h3 class="phase-card__title">Timeless SE + Deterministic Harness</h3>
+          <p class="phase-card__pain">
+            Without structure, agents generate coupled code and drift mid-task.
+          </p>
+          <ul class="phase-card__list">
+            <li><strong>SE packaged as skills:</strong> Hexagonal &amp; Clean Architecture, SOLID, DDD, double-loop BDD/TDD, Test Pyramid, Continuous Delivery, pipeline design &amp; vertical slices.</li>
+            <li><strong>Harness, loop &amp; graph engineering:</strong> robust <code>plan → implement → verify</code> loops with explicit graph transitions.</li>
+            <li><strong>Deterministic hooks &amp; cross-model orchestration:</strong> 72 mechanical hooks + planner/executor separation and multi-model councils across Claude Code, Codex, OpenCode &amp; Antigravity.</li>
+          </ul>
+        </article>
+
+        <article class="phase-card">
+          <span class="phase-card__tag">Phase 02 · Catch What Escapes</span>
+          <h3 class="phase-card__title">Adversarial QA + Production Immune System</h3>
+          <p class="phase-card__pain">
+            Line-by-line review doesn't scale, and green unit tests still miss prod failures.
+          </p>
+          <ul class="phase-card__list">
+            <li><strong>Calibrated adversarial review:</strong> detect ghost code, hollow assertions, facade tests, and blind spots before merge.</li>
+            <li><strong>Agentic exploratory QA:</strong> end-to-end tracer bullets, business coherence sweeps, and UI state modeling.</li>
+            <li><strong>Post-prod &amp; Immune System:</strong> observability, alerting, feature flags, and turning every escaped bug into a permanent defense that kills the entire failure class.</li>
+          </ul>
+        </article>
+
+        <article class="phase-card">
+          <span class="phase-card__tag">Phase 03 · Self-Improve</span>
+          <h3 class="phase-card__title">Eval / Replay Infra + Operator UX</h3>
+          <p class="phase-card__pain">
+            Prompt tweaks without replay evals are guesswork; multi-session work burns focus.
+          </p>
+          <ul class="phase-card__list">
+            <li><strong>Session monitoring &amp; self-learning:</strong> spot abnormal agent loops, drift, or premature stops and turn friction into durable skills or gates.</li>
+            <li><strong>Session replay &amp; evals:</strong> copy a real session, slice at the exact failure point, and replay against a new skill or system prompt version.</li>
+            <li><strong>Operator UX surfaces:</strong> ongoing experiments with visual session projections, sidecars, and cockpits to stay the architect.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="ecosystem-bar">
+        <span class="kw-amber">Living Ecosystem:</span> I experiment and ship new skills, hooks, and operator UX workflows every week — members receive every update in real time through Discord and the private repositories.
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. How the Membership Works (Supporting, 2x2) -->
+  <section id="format" class="section--supporting format">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__tag">How It Works</div>
+        <h2>Designed around your real codebase</h2>
+      </div>
+
+      <div class="format__grid">
+        <div class="format-card format-card--spotlight">
+          <div class="format-card__tag">Core Advantage · Discord &amp; WhatsApp</div>
+          <h3>Unlimited Asynchronous Support</h3>
+          <p>
+            Message anytime to move forward on your current engineering blocker. Together we design <strong>custom skills, hooks, and agentic workflows built specifically for your project, architecture, and stack</strong>.
+          </p>
+        </div>
+
+        <div class="format-card">
+          <div class="format-card__tag">1:1 Deep Work</div>
+          <h3>Flexible 1:1 Coaching (3h or 6h)</h3>
+          <p>
+            Use your 3 hours (3-month plan) or 6 hours (6-month plan) whenever you need them — for architecture reviews, pairing on tricky refactors, or custom harness setup.
+          </p>
+        </div>
+
+        <div class="format-card">
+          <div class="format-card__tag">Every 2 Weeks</div>
+          <h3>Bi-Weekly Live Group Sessions</h3>
+          <p>
+            1-hour live session every two weeks in open Q&amp;A format. Anyone can bring questions, real production cases, or workflow demos to unpack together.
+          </p>
+        </div>
+
+        <div class="format-card">
+          <div class="format-card__tag">Private Discord + GitHub</div>
+          <h3>Community &amp; Living Repositories</h3>
+          <p>
+            Dedicated Discord channels for anytime Q&amp;A, plus continuous GitHub access to <code>devopscraft</code> and <code>coaching-skills</code> as new capabilities ship weekly.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Calibration (Calm) -->
+  <section class="section--calm fit">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__tag">Calibration</div>
+        <h2>Who this is built for</h2>
+      </div>
+      <div class="fit__grid">
+        <div class="fit-card fit-card--yes">
+          <h3 class="kw-green">This is for you if…</h3>
+          <ul>
+            <li><span class="kw-cyan">✓</span><span>Coding agents already write most of your code, and line-by-line review no longer scales.</span></li>
+            <li><span class="kw-cyan">✓</span><span>You want timeless software engineering rigor (architecture, testing, CD) enforced mechanically.</span></li>
+            <li><span class="kw-cyan">✓</span><span>You want direct async help wiring custom skills, hooks, and workflows onto your own repository.</span></li>
+          </ul>
+        </div>
+        <div class="fit-card fit-card--no">
+          <h3 class="kw-red">This is NOT for you if…</h3>
+          <ul>
+            <li><span class="kw-red">✕</span><span>You are still debating whether to let AI touch production code.</span></li>
+            <li><span class="kw-red">✕</span><span>You want a passive video playlist or copy-paste prompt hacks without engineering discipline.</span></li>
+            <li><span class="kw-red">✕</span><span>You want someone to write features for you instead of building your own leverage system.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Pricing (Dominant, full 1100px width) -->
+  <section id="pricing" class="section--dominant">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__tag">Membership</div>
+        <h2>Simple, transparent access</h2>
+        <p>Both plans include full private Discord access, unlimited async support, bi-weekly group sessions, and continuous harness updates.</p>
+      </div>
+
+      <div class="pricing__grid">
+        <div class="price-card">
+          <div>
+            <span class="price-card__badge price-card__badge--std">3-Month Access</span>
+            <div class="price-card__row">
               <div class="price-card__amount">€500</div>
-              <div class="price-card__period">Full 3-month coaching &amp; community</div>
-              <ul class="price-card__list">
-                <li><span class="kw-cyan">✓</span><span><strong>3 hours of 1:1 coaching</strong> — usable anytime over 3 months</span></li>
-                <li><span class="kw-cyan">✓</span><span><strong>Unlimited async support</strong> via Discord &amp; WhatsApp (custom skills, hooks &amp; workflows for your stack)</span></li>
-                <li><span class="kw-cyan">✓</span><span><strong>1-hour group session every 2 weeks</strong> (open Q&amp;A)</span></li>
-                <li><span class="kw-cyan">✓</span><span><strong>Private Discord community</strong> &amp; dedicated Q&amp;A channels</span></li>
-                <li><span class="kw-cyan">✓</span><span><strong>Continuous updates</strong> to <code>devopscraft</code> &amp; <code>coaching-skills</code> repos</span></li>
-              </ul>
+              <div class="price-card__monthly">(€167 / month)</div>
             </div>
-            <a href={calUrl} target="_blank" rel="noopener noreferrer" class="btn btn--secondary price-card__cta">Book a Call to Join</a>
+            <div class="price-card__period">3-month coaching &amp; Discord membership</div>
+            <ul class="price-card__list">
+              <li><span class="kw-cyan">✓</span><span><strong>3 hours of 1:1 coaching</strong> — usable anytime over 3 months</span></li>
+              <li><span class="kw-cyan">✓</span><span><strong>Unlimited async support</strong> via Discord &amp; WhatsApp (custom skills, hooks &amp; workflows for your stack)</span></li>
+              <li><span class="kw-cyan">✓</span><span><strong>1-hour group session every 2 weeks</strong> (open Q&amp;A)</span></li>
+              <li><span class="kw-cyan">✓</span><span><strong>Private Discord community</strong> &amp; dedicated Q&amp;A channels</span></li>
+              <li><span class="kw-cyan">✓</span><span><strong>Continuous updates</strong> to <code>devopscraft</code> &amp; <code>coaching-skills</code> repos</span></li>
+            </ul>
           </div>
+          <a href={calUrl} target="_blank" rel="noopener noreferrer" class="btn btn--secondary price-card__cta">Book a Discovery Call</a>
+        </div>
 
-          <div class="price-card price-card--featured">
-            <div>
-              <span class="price-card__badge price-card__badge--featured">6-Month Access · Full Depth</span>
-              <div class="price-card__amount">€1,000</div>
-              <div class="price-card__period">Full 6-month coaching &amp; community</div>
-              <ul class="price-card__list">
-                <li><span class="kw-red">✓</span><span><strong>6 hours of 1:1 coaching</strong> — usable anytime over 6 months</span></li>
-                <li><span class="kw-red">✓</span><span><strong>Unlimited async support</strong> via Discord &amp; WhatsApp (custom skills, hooks &amp; workflows for your stack)</span></li>
-                <li><span class="kw-red">✓</span><span><strong>1-hour group session every 2 weeks</strong> (open Q&amp;A)</span></li>
-                <li><span class="kw-red">✓</span><span><strong>Private Discord community</strong> &amp; dedicated Q&amp;A channels</span></li>
-                <li><span class="kw-red">✓</span><span><strong>Continuous updates</strong> + all new weekly harness &amp; UX experiments</span></li>
-              </ul>
+        <div class="price-card price-card--featured">
+          <div>
+            <span class="price-card__badge price-card__badge--featured">6-Month Access · Save €200</span>
+            <div class="price-card__row">
+              <div class="price-card__amount">€800</div>
+              <div class="price-card__monthly">(€133 / month)</div>
             </div>
-            <a href={calUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary price-card__cta">Book a Call to Join</a>
+            <div class="price-card__period">6-month coaching &amp; Discord membership</div>
+            <ul class="price-card__list">
+              <li><span class="kw-cyan">✓</span><span><strong>6 hours of 1:1 coaching</strong> — usable anytime over 6 months</span></li>
+              <li><span class="kw-cyan">✓</span><span><strong>Unlimited async support</strong> via Discord &amp; WhatsApp (custom skills, hooks &amp; workflows for your stack)</span></li>
+              <li><span class="kw-cyan">✓</span><span><strong>1-hour group session every 2 weeks</strong> (open Q&amp;A)</span></li>
+              <li><span class="kw-cyan">✓</span><span><strong>Private Discord community</strong> &amp; dedicated Q&amp;A channels</span></li>
+              <li><span class="kw-cyan">✓</span><span><strong>Continuous updates</strong> + all new weekly harness &amp; UX experiments</span></li>
+            </ul>
           </div>
+          <a href={calUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary price-card__cta">Book a Discovery Call</a>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 6. Direct Contact Band -->
-    <section id="contact" class="section contact-band">
-      <div class="container">
-        <div class="contact-band__box">
-          <div class="section-head__tag">Direct Contact</div>
-          <h2>Questions about your stack or fit?</h2>
-          <p>
-            Book a quick discovery call, or message me directly on WhatsApp or email to see if your current setup is a good match.
-          </p>
-          <div class="contact-band__actions">
-            <a href={calUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary">Book a Call (Cal.com)</a>
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn btn--secondary">WhatsApp: +33 7 59 65 43 44</a>
-            <a href={emailUrl} class="btn btn--secondary">devops.craftsman@gmail.com</a>
-          </div>
+  <!-- 7. Quick FAQ (Calm) -->
+  <section id="faq" class="section--calm faq">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__tag">FAQ</div>
+        <h2>Common questions</h2>
+      </div>
+      <div class="faq__grid">
+        <div class="faq-item">
+          <h3>What does "unlimited async support" cover?</h3>
+          <p>Whenever you hit a blocker on your real codebase, message on Discord or WhatsApp. We debug the issue and build custom skills, hooks, or agentic workflows for your exact project and stack.</p>
+        </div>
+        <div class="faq-item">
+          <h3>When can I use my 1:1 coaching hours?</h3>
+          <p>Anytime during your 3-month or 6-month window — split into focused 30–60 minute sessions whenever you need live pairing, architecture review, or harness setup.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Which coding agents and stacks work?</h3>
+          <p>The principles and skills are stack-agnostic (backend, mobile, web, pipelines) and tested across Claude Code, Codex, OpenCode, and Antigravity.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What happens after 3 or 6 months?</h3>
+          <p>No automatic lock-in. You keep everything you built for your codebase, and you can renew if you want continued access to live sessions, async support, and new weekly updates.</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="container footer__inner">
-        <span>© 2026 Alexandre Poitevin — Lean Vibe Engineering</span>
-        <span>
-          <a href="/">Home</a> ·
-          <a href={calUrl} target="_blank" rel="noopener noreferrer">Cal.com</a> ·
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a> ·
-          <a href={emailUrl}>Email</a>
-        </span>
+  <!-- 8. Direct Contact (Calm) -->
+  <section id="contact" class="section--calm">
+    <div class="container">
+      <div class="contact-band__box">
+        <div class="section-head__tag">Direct Contact</div>
+        <h2>Questions about your stack or fit?</h2>
+        <p>
+          Book a quick discovery call, or reach out directly on WhatsApp or email to see if your current setup is a good match.
+        </p>
+        <div class="contact-band__actions">
+          <a href={calUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary">Book a Discovery Call</a>
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn btn--secondary">WhatsApp (+33 7 59 65 43 44)</a>
+          <a href={emailUrl} class="btn btn--secondary">devops.craftsman@gmail.com</a>
+        </div>
       </div>
-    </footer>
-  </body>
-</html>
+    </div>
+  </section>
+</Base>
