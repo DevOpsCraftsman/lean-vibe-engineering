@@ -24,34 +24,40 @@ const navLinks = [
   ctaHref={calUrl}
 >
   <style slot="head">
-    /* ── PROOF STRIP (Calm) ── */
-    .proof-strip {
+    /* ── 4-HARNESS SUPPORT STRIP (Calm) ── */
+    .harness-strip {
       border-bottom: 1.5px solid rgba(232, 250, 249, 0.08);
       background: rgba(12, 45, 50, 0.35);
     }
-    .proof-strip__grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
+    .harness-strip__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 1.25rem;
-      text-align: center;
     }
-    @media (max-width: 900px) {
-      .proof-strip__grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    .proof-stat {
-      padding: 0.75rem 0.5rem;
-    }
-    .proof-stat__num {
+    .harness-strip__label {
       font-family: var(--font-mono);
-      font-size: 1.85rem;
-      font-weight: 800;
-      color: var(--brand-cyan);
-      line-height: 1.1;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-amber);
     }
-    .proof-stat__label {
-      font-size: 0.85rem;
-      color: rgba(232, 250, 249, 0.75);
-      margin-top: 0.35rem;
+    .harness-strip__badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .harness-badge {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-full);
+      background: var(--panel);
+      border: 1.5px solid rgba(37, 175, 208, 0.4);
+      color: var(--brand-cyan);
     }
 
     /* ── 3-PHASE LOOP (Supporting) ── */
@@ -208,90 +214,118 @@ const navLinks = [
       line-height: 1.45;
     }
 
-    /* ── PRICING (Dominant, full 1100px width) ── */
-    .pricing__grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 2rem;
-    }
-    @media (max-width: 780px) {
-      .pricing__grid { grid-template-columns: 1fr; }
-    }
-    .price-card {
+    /* ── PRICING (Dominant, single unified card) ── */
+    .pricing-card {
+      max-width: 860px;
+      margin: 0 auto;
       background: var(--panel);
-      border: 1.5px solid rgba(232, 250, 249, 0.14);
+      border: 1.5px solid var(--brand-cyan);
       border-radius: var(--radius-lg);
-      padding: 2rem;
+      padding: 2.25rem;
+      box-shadow: 0 12px 32px rgba(37, 175, 208, 0.1);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: 2rem;
     }
-    .price-card--featured {
+    .pricing-tiers {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+    @media (max-width: 720px) {
+      .pricing-tiers { grid-template-columns: 1fr; }
+    }
+    .tier-box {
+      background: rgba(4, 14, 16, 0.55);
+      border: 1.5px solid rgba(232, 250, 249, 0.14);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+    }
+    .tier-box--featured {
       border-color: var(--brand-cyan);
-      box-shadow: 0 12px 32px rgba(37, 175, 208, 0.12);
     }
-    .price-card__badge {
-      display: inline-block;
+    .tier-box__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .tier-box__name {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 0.25rem 0.7rem;
-      border-radius: var(--radius-sm);
-      margin-bottom: 1rem;
-    }
-    .price-card__badge--std {
-      background: rgba(232, 250, 249, 0.08);
+      letter-spacing: 0.06em;
       color: var(--ink);
     }
-    .price-card__badge--featured {
+    .tier-box__badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-sm);
       background: var(--brand-cyan);
       color: var(--bg);
     }
-    .price-card__row {
+    .tier-box__price {
       display: flex;
       align-items: baseline;
-      gap: 0.9rem;
-      margin: 0.25rem 0 0.5rem 0;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
     }
-    .price-card__amount {
-      font-size: 3rem;
+    .tier-box__amount {
+      font-size: 2.75rem;
       font-weight: 800;
       line-height: 1;
       color: var(--ink);
     }
-    .price-card__monthly {
+    .tier-box__monthly {
       font-family: var(--font-mono);
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       color: var(--brand-amber);
       font-weight: 600;
     }
-    .price-card__period {
-      font-family: var(--font-mono);
-      font-size: 0.88rem;
-      color: var(--brand-cyan);
-      margin-bottom: 1.5rem;
-    }
-    .price-card__list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-    .price-card__list li {
-      display: flex;
-      gap: 0.75rem;
+    .tier-box__diff {
       font-size: 0.95rem;
+      color: rgba(232, 250, 249, 0.9);
+      line-height: 1.45;
+    }
+    .pricing-shared {
+      border-top: 1px solid rgba(232, 250, 249, 0.1);
+      padding-top: 1.75rem;
+    }
+    .pricing-shared__title {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brand-cyan);
+      margin-bottom: 1.15rem;
+    }
+    .pricing-shared__list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem 1.75rem;
+    }
+    @media (max-width: 720px) {
+      .pricing-shared__list { grid-template-columns: 1fr; }
+    }
+    .pricing-shared__list li {
+      display: flex;
+      gap: 0.7rem;
+      font-size: 0.94rem;
       line-height: 1.45;
       color: rgba(232, 250, 249, 0.86);
     }
-    .price-card__cta {
+    .pricing-card__cta {
       width: 100%;
       justify-content: center;
-      padding: 0.95rem 1.5rem;
-      font-size: 0.95rem;
+      padding: 1rem 1.5rem;
+      font-size: 1rem;
     }
 
     /* ── FAQ (Calm) ── */
@@ -395,28 +429,15 @@ const navLinks = [
     </div>
   </header>
 
-  <!-- 2. Verified Harness Proof Strip (Calm) -->
-  <section class="section--calm proof-strip" aria-label="Verified harness scale">
-    <div class="container proof-strip__grid">
-      <div class="proof-stat">
-        <div class="proof-stat__num">93</div>
-        <div class="proof-stat__label"><code>devopscraft</code> skills</div>
-      </div>
-      <div class="proof-stat">
-        <div class="proof-stat__num">171</div>
-        <div class="proof-stat__label">total harness skills</div>
-      </div>
-      <div class="proof-stat">
-        <div class="proof-stat__num">72</div>
-        <div class="proof-stat__label">mechanical hooks</div>
-      </div>
-      <div class="proof-stat">
-        <div class="proof-stat__num">30+</div>
-        <div class="proof-stat__label">automated integrity checks</div>
-      </div>
-      <div class="proof-stat">
-        <div class="proof-stat__num">4</div>
-        <div class="proof-stat__label">harnesses (Claude · Codex · OpenCode · Antigravity)</div>
+  <!-- 2. Cross-Harness Support Strip (Calm) -->
+  <section class="section--calm harness-strip" aria-label="Supported coding harnesses">
+    <div class="container harness-strip__inner">
+      <div class="harness-strip__label">Supported across 4 coding harnesses</div>
+      <div class="harness-strip__badges">
+        <span class="harness-badge">Claude Code</span>
+        <span class="harness-badge">Codex</span>
+        <span class="harness-badge">OpenCode</span>
+        <span class="harness-badge">Antigravity</span>
       </div>
     </div>
   </section>
@@ -442,7 +463,7 @@ const navLinks = [
           <ul class="phase-card__list">
             <li><strong>SE packaged as skills:</strong> Hexagonal &amp; Clean Architecture, SOLID, DDD, double-loop BDD/TDD, Test Pyramid, Continuous Delivery, pipeline design &amp; vertical slices.</li>
             <li><strong>Harness, loop &amp; graph engineering:</strong> robust <code>plan → implement → verify</code> loops with explicit graph transitions.</li>
-            <li><strong>Deterministic hooks &amp; cross-model orchestration:</strong> 72 mechanical hooks + planner/executor separation and multi-model councils across Claude Code, Codex, OpenCode &amp; Antigravity.</li>
+            <li><strong>Deterministic hooks &amp; cross-model orchestration:</strong> mechanical hooks + planner/executor separation and multi-model councils across Claude Code, Codex, OpenCode &amp; Antigravity.</li>
           </ul>
         </article>
 
@@ -551,53 +572,56 @@ const navLinks = [
     </div>
   </section>
 
-  <!-- 6. Pricing (Dominant, full 1100px width) -->
+  <!-- 6. Pricing (Dominant, single unified card) -->
   <section id="pricing" class="section--dominant">
     <div class="container">
       <div class="section-head">
         <div class="section-head__tag">Membership</div>
         <h2>Simple, transparent access</h2>
-        <p>Both plans include full private Discord access, unlimited async support, bi-weekly group sessions, and continuous harness updates.</p>
+        <p>Same full Discord &amp; async support on both plans — the only difference is duration and 1:1 coaching hours.</p>
       </div>
 
-      <div class="pricing__grid">
-        <div class="price-card">
-          <div>
-            <span class="price-card__badge price-card__badge--std">3-Month Access</span>
-            <div class="price-card__row">
-              <div class="price-card__amount">€500</div>
-              <div class="price-card__monthly">(€167 / month)</div>
+      <div class="pricing-card">
+        <div class="pricing-tiers">
+          <div class="tier-box">
+            <div class="tier-box__top">
+              <span class="tier-box__name">3-Month Access</span>
             </div>
-            <div class="price-card__period">3-month coaching &amp; Discord membership</div>
-            <ul class="price-card__list">
-              <li><span class="kw-cyan">✓</span><span><strong>3 hours of 1:1 coaching</strong> — usable anytime over 3 months</span></li>
-              <li><span class="kw-cyan">✓</span><span><strong>Unlimited async support</strong> via Discord &amp; WhatsApp (custom skills, hooks &amp; workflows for your stack)</span></li>
-              <li><span class="kw-cyan">✓</span><span><strong>1-hour group session every 2 weeks</strong> (open Q&amp;A)</span></li>
-              <li><span class="kw-cyan">✓</span><span><strong>Private Discord community</strong> &amp; dedicated Q&amp;A channels</span></li>
-              <li><span class="kw-cyan">✓</span><span><strong>Continuous updates</strong> to <code>devopscraft</code> &amp; <code>coaching-skills</code> repos</span></li>
-            </ul>
+            <div class="tier-box__price">
+              <span class="tier-box__amount">€500</span>
+              <span class="tier-box__monthly">(€167 / mo)</span>
+            </div>
+            <div class="tier-box__diff">
+              Includes <strong>3 hours of 1:1 coaching</strong> — usable anytime over 3 months.
+            </div>
           </div>
-          <a href={calUrl} target="_blank" rel="noopener noreferrer" class="btn btn--secondary price-card__cta">Book a Discovery Call</a>
+
+          <div class="tier-box tier-box--featured">
+            <div class="tier-box__top">
+              <span class="tier-box__name">6-Month Access</span>
+              <span class="tier-box__badge">Save €200</span>
+            </div>
+            <div class="tier-box__price">
+              <span class="tier-box__amount">€800</span>
+              <span class="tier-box__monthly">(€133 / mo)</span>
+            </div>
+            <div class="tier-box__diff">
+              Includes <strong>6 hours of 1:1 coaching</strong> — usable anytime over 6 months.
+            </div>
+          </div>
         </div>
 
-        <div class="price-card price-card--featured">
-          <div>
-            <span class="price-card__badge price-card__badge--featured">6-Month Access · Save €200</span>
-            <div class="price-card__row">
-              <div class="price-card__amount">€800</div>
-              <div class="price-card__monthly">(€133 / month)</div>
-            </div>
-            <div class="price-card__period">6-month coaching &amp; Discord membership</div>
-            <ul class="price-card__list">
-              <li><span class="kw-cyan">✓</span><span><strong>6 hours of 1:1 coaching</strong> — usable anytime over 6 months</span></li>
-              <li><span class="kw-cyan">✓</span><span><strong>Unlimited async support</strong> via Discord &amp; WhatsApp (custom skills, hooks &amp; workflows for your stack)</span></li>
-              <li><span class="kw-cyan">✓</span><span><strong>1-hour group session every 2 weeks</strong> (open Q&amp;A)</span></li>
-              <li><span class="kw-cyan">✓</span><span><strong>Private Discord community</strong> &amp; dedicated Q&amp;A channels</span></li>
-              <li><span class="kw-cyan">✓</span><span><strong>Continuous updates</strong> + all new weekly harness &amp; UX experiments</span></li>
-            </ul>
-          </div>
-          <a href={calUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary price-card__cta">Book a Discovery Call</a>
+        <div class="pricing-shared">
+          <div class="pricing-shared__title">Included in both options</div>
+          <ul class="pricing-shared__list">
+            <li><span class="kw-cyan">✓</span><span><strong>Unlimited async support</strong> via Discord &amp; WhatsApp (custom skills, hooks &amp; workflows for your stack)</span></li>
+            <li><span class="kw-cyan">✓</span><span><strong>1-hour live group session every 2 weeks</strong> (open Q&amp;A)</span></li>
+            <li><span class="kw-cyan">✓</span><span><strong>Private Discord community</strong> &amp; dedicated Q&amp;A channels</span></li>
+            <li><span class="kw-cyan">✓</span><span><strong>Continuous weekly updates</strong> to <code>devopscraft</code> &amp; <code>coaching-skills</code> repos + ongoing experiments</span></li>
+          </ul>
         </div>
+
+        <a href={calUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary pricing-card__cta">Book a Discovery Call</a>
       </div>
     </div>
   </section>
