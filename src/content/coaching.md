@@ -183,7 +183,7 @@ faq:
 # ── 8. DIRECT CONTACT ────────────────────────────────────────
 contact:
   tag: "Direct Contact"
-  title: "Questions about your situation, goals, or pain points?"
+  title: "Wondering if this fits your situation, goals, or pain points?"
   subtitle: "Book a quick discovery call, or reach out directly on WhatsApp or email to talk through your current bottlenecks and see if we're a good fit."
   primaryCta: "Book a Discovery Call"
   whatsappLabel: "WhatsApp (+33 7 59 65 43 44)"
