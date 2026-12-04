@@ -1,12 +1,12 @@
 ---
 # ============================================================
-# Lean Vibe Engineering — Coaching & Discord Sales Page Copy
+# Lean Vibe Engineering – Coaching & Discord Sales Page Copy
 # Edit any text below and save: changes live-reload locally.
 # ============================================================
 
 meta:
   title: "Private Coaching & Discord Community | Lean Vibe Engineering"
-  description: "Timeless software engineering packaged for coding agents, deterministic hooks, adversarial QA, and session-replay evals — with unlimited async support for your exact stack."
+  description: "Timeless software engineering packaged for coding agents, deterministic hooks, adversarial QA, and session-replay evals, with unlimited 1:1 async support for your exact stack."
 
 links:
   calUrl: "https://cal.com/alexandre-poitevin/meeting-vip"
@@ -32,7 +32,7 @@ hero:
   titleLine2Prefix: "Build the "
   titleLine2Highlight: "engineering harness"
   titleLine2Suffix: " that keeps it shippable."
-  description: "For developers and tech leads who already delegate production code to coding agents — where line-by-line review no longer scales, and timeless engineering discipline must be built into the harness."
+  description: "For developers and tech leads who already delegate production code to coding agents. Line-by-line review no longer scales, so timeless engineering discipline must be built into the harness."
   primaryCta: "Book a Discovery Call"
   secondaryCta: "See Pricing"
   card:
@@ -41,14 +41,14 @@ hero:
     titleLine2: "in Direct DMs for Your Stack"
     items:
       - lead: "Direct 1:1 DMs (text, voice notes & files)"
-        body: "via Discord & WhatsApp — unblock real production issues anytime."
+        body: "via Discord & WhatsApp. Unblock real production issues anytime."
       - lead: "Custom skills, hooks & agentic workflows"
         body: "designed specifically for your project and architecture."
       - lead: "3h or 6h of flexible 1:1 coaching"
         body: "+ bi-weekly live open Q&A group sessions."
       - lead: "Living harness updates every week"
         body: "via the private devopscraft harness repository."
-    footer: "Not a static video course — a live engineering system evolving every week."
+    footer: "Not a static video course. A live engineering system evolving every week."
 
 # ── 2. SUPPORTED HARNESSES ───────────────────────────────────
 harnesses:
@@ -63,7 +63,7 @@ harnesses:
 loop:
   tag: "The Engineering Loop"
   title: "Prevent → Detect → Improve Automatically"
-  subtitle: "Timeless software engineering principles that worked before AI — packaged into deterministic agent workflows, QA gates, and self-improving loops."
+  subtitle: "Timeless software engineering principles that worked before AI, packaged into deterministic agent workflows, QA gates, and self-improving loops."
   phases:
     - tag: "Phase 01 · Build Right"
       title: "Timeless Software Engineering + Deterministic Harness"
@@ -96,7 +96,7 @@ loop:
         - lead: "Self-learning loops:"
           body: "turn every recurring friction or failure into a durable skill, rule, or mechanical gate."
   ecosystemLead: "Living Ecosystem:"
-  ecosystemBody: "I experiment and ship new skills, hooks, and agentic workflows every week — members receive every update in real time through Discord and the devopscraft harness."
+  ecosystemBody: "I experiment and ship new skills, hooks, and agentic workflows every week. Members receive every update in real time through Discord and the devopscraft harness."
 
 # ── 4. HOW IT WORKS ──────────────────────────────────────────
 format:
@@ -110,7 +110,7 @@ format:
     - spotlight: false
       tag: "1:1 Deep Work"
       title: "Flexible 1:1 Coaching (3h or 6h)"
-      body: "Use your 3 hours (3-month plan) or 6 hours (6-month plan) whenever you need them — for architecture reviews, pairing on tricky refactors, or custom harness setup."
+      body: "Use your 3 hours (3-month plan) or 6 hours (6-month plan) whenever you need them: architecture reviews, pairing on tricky refactors, or custom harness setup."
     - spotlight: false
       tag: "Every 2 Weeks"
       title: "Bi-Weekly Live Group Sessions"
@@ -139,25 +139,25 @@ calibration:
 pricing:
   tag: "Membership"
   title: "Simple, transparent access"
-  subtitle: "Same full Discord & async support on both plans — the only difference is duration and 1:1 coaching hours."
+  subtitle: "Same full Discord & async support on both plans. The only difference is duration and 1:1 coaching hours."
   tiers:
     - name: "3-Month Access"
       featured: false
       price: "€500"
       monthly: "(€167 / mo)"
       diffLead: "3 hours of 1:1 coaching"
-      diffBody: "— usable anytime over 3 months."
+      diffBody: ", usable anytime over 3 months."
     - name: "6-Month Access"
       featured: true
       badge: "Save €200"
       price: "€800"
       monthly: "(€133 / mo)"
       diffLead: "6 hours of 1:1 coaching"
-      diffBody: "— usable anytime over 6 months."
+      diffBody: ", usable anytime over 6 months."
   sharedTitle: "Included in both options"
   sharedItems:
     - lead: "Unlimited 1:1 async support (DM)"
-      body: "via Discord & WhatsApp — text, voice notes & file exchanges (custom skills, hooks & workflows for your stack)"
+      body: "via Discord & WhatsApp: text, voice notes & file exchanges (custom skills, hooks & workflows for your stack)"
     - lead: "1-hour live group session every 2 weeks"
       body: "(open Q&A)"
     - lead: "Private Discord community"
@@ -172,9 +172,9 @@ faq:
   title: "Common questions"
   items:
     - question: "What does \"unlimited 1:1 async support\" cover?"
-      answer: "Direct 1:1 DMs on Discord or WhatsApp — text messages, voice notes, and file exchanges. Whenever you hit a blocker on your real codebase, we debug it and build custom skills, hooks, or agentic workflows for your exact stack."
+      answer: "Direct 1:1 DMs on Discord or WhatsApp: text messages, voice notes, and file exchanges. Whenever you hit a blocker on your real codebase, we debug it and build custom skills, hooks, or agentic workflows for your exact stack."
     - question: "When can I use my 1:1 coaching hours?"
-      answer: "Anytime during your 3-month or 6-month window — from focused 30–60 minute sessions to deep 90–120 minute working blocks whenever a topic needs live pairing, architecture review, or harness setup."
+      answer: "Anytime during your 3-month or 6-month window, from focused 30–60 minute sessions to deep 90–120 minute working blocks whenever a topic needs live pairing, architecture review, or harness setup."
     - question: "Which coding agents and stacks work?"
       answer: "The principles and skills are stack-agnostic (backend, mobile, web, pipelines) and tested across Claude Code, Codex, OpenCode, and Antigravity."
     - question: "What happens after 3 or 6 months?"
