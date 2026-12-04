@@ -174,7 +174,7 @@ faq:
     - question: "What does \"unlimited 1:1 async support\" cover?"
       answer: "Direct 1:1 DMs on Discord or WhatsApp — text messages, voice notes, and file exchanges (not live calls; live calls use your 1:1 coaching hours). Whenever you hit a blocker on your real codebase, we debug it and build custom skills, hooks, or agentic workflows for your exact stack."
     - question: "When can I use my 1:1 coaching hours?"
-      answer: "Anytime during your 3-month or 6-month window — split into focused 30–60 minute sessions whenever you need live pairing, architecture review, or harness setup."
+      answer: "Anytime during your 3-month or 6-month window — from focused 30–60 minute sessions to deep 90–120 minute working blocks whenever a topic needs live pairing, architecture review, or harness setup."
     - question: "Which coding agents and stacks work?"
       answer: "The principles and skills are stack-agnostic (backend, mobile, web, pipelines) and tested across Claude Code, Codex, OpenCode, and Antigravity."
     - question: "What happens after 3 or 6 months?"
