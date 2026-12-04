@@ -1,27 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
-
-const title = "Private Coaching & Discord Community | Lean Vibe Engineering";
-const description = "Timeless software engineering packaged for coding agents, deterministic hooks, adversarial QA, and session-replay evals — with unlimited async support for your exact stack.";
-
-const calUrl = "https://cal.com/alexandre-poitevin/meeting-vip";
-const whatsappUrl = "https://wa.me/33759654344";
-const emailUrl = "mailto:devops.craftsman@gmail.com";
-
-const navLinks = [
-  { href: "#system", label: "The Loop" },
-  { href: "#format", label: "How It Works" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQ" },
-];
+import { frontmatter as c } from '../content/coaching.md';
 ---
 <Base
-  title={title}
-  description={description}
+  title={c.meta.title}
+  description={c.meta.description}
   canonicalPath="/coaching"
-  navLinks={navLinks}
-  ctaLabel="Book a Discovery Call"
-  ctaHref={calUrl}
+  navLinks={c.nav.links}
+  ctaLabel={c.nav.ctaLabel}
+  ctaHref={c.links.calUrl}
 >
   <style slot="head">
     /* ── 4-HARNESS SUPPORT STRIP (Calm) ── */
@@ -381,17 +368,15 @@ const navLinks = [
   <header class="hero">
     <div class="container hero__inner">
       <div>
-        <div class="hero__tag">Private Coaching &amp; Discord Community</div>
+        <div class="hero__tag">{c.hero.tag}</div>
         <h1 class="hero__title">
-          Your AI already writes the code.<br />
-          Build the <span class="kw-red">engineering harness</span> that keeps it shippable.
+          {c.hero.titleLine1}<br />
+          {c.hero.titleLine2Prefix}<span class="kw-red">{c.hero.titleLine2Highlight}</span>{c.hero.titleLine2Suffix}
         </h1>
-        <p class="hero__desc">
-          For developers and tech leads who already delegate production code to coding agents — where line-by-line review no longer scales, and timeless engineering discipline must be built into the harness.
-        </p>
+        <p class="hero__desc">{c.hero.description}</p>
         <div class="hero__ctas">
-          <a href={calUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary">Book a Discovery Call</a>
-          <a href="#pricing" class="btn btn--secondary">See Pricing — from €133/mo</a>
+          <a href={c.links.calUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary">{c.hero.primaryCta}</a>
+          <a href="#pricing" class="btn btn--secondary">{c.hero.secondaryCta}</a>
         </div>
       </div>
 
@@ -399,31 +384,19 @@ const navLinks = [
         <div class="sheet">
           <div class="sheet__header">
             <div>
-              <div class="sheet__kicker">Core Advantage</div>
-              <div class="sheet__title">Unlimited Async Support<br />for Your Exact Stack</div>
+              <div class="sheet__kicker">{c.hero.card.kicker}</div>
+              <div class="sheet__title">{c.hero.card.titleLine1}<br />{c.hero.card.titleLine2}</div>
             </div>
           </div>
           <ul class="sheet__list">
-            <li class="sheet__item">
-              <span class="sheet__box">✓</span>
-              <span><strong>Unblock real production issues anytime</strong> via Discord &amp; WhatsApp — no waiting two weeks for a call.</span>
-            </li>
-            <li class="sheet__item">
-              <span class="sheet__box">✓</span>
-              <span><strong>Custom skills, hooks &amp; agentic workflows</strong> designed specifically for your project and architecture.</span>
-            </li>
-            <li class="sheet__item">
-              <span class="sheet__box">✓</span>
-              <span><strong>3h or 6h of flexible 1:1 coaching</strong> + bi-weekly live open Q&amp;A group sessions.</span>
-            </li>
-            <li class="sheet__item">
-              <span class="sheet__box">✓</span>
-              <span><strong>Living harness updates every week</strong> via private GitHub repos (<code>devopscraft</code> &amp; <code>coaching-skills</code>).</span>
-            </li>
+            {c.hero.card.items.map((item: any) => (
+              <li class="sheet__item">
+                <span class="sheet__box">✓</span>
+                <span><strong>{item.lead}</strong> {item.body}</span>
+              </li>
+            ))}
           </ul>
-          <div class="sheet__footer">
-            Not a static video course — a live engineering system evolving every week.
-          </div>
+          <div class="sheet__footer">{c.hero.card.footer}</div>
         </div>
       </div>
     </div>
@@ -432,12 +405,11 @@ const navLinks = [
   <!-- 2. Cross-Harness Support Strip (Calm) -->
   <section class="section--calm harness-strip" aria-label="Supported coding harnesses">
     <div class="container harness-strip__inner">
-      <div class="harness-strip__label">Supported across 4 coding harnesses</div>
+      <div class="harness-strip__label">{c.harnesses.label}</div>
       <div class="harness-strip__badges">
-        <span class="harness-badge">Claude Code</span>
-        <span class="harness-badge">Codex</span>
-        <span class="harness-badge">OpenCode</span>
-        <span class="harness-badge">Antigravity</span>
+        {c.harnesses.items.map((name: string) => (
+          <span class="harness-badge">{name}</span>
+        ))}
       </div>
     </div>
   </section>
@@ -446,56 +418,28 @@ const navLinks = [
   <section id="system" class="section--supporting">
     <div class="container">
       <div class="section-head">
-        <div class="section-head__tag">The Engineering Loop</div>
-        <h2>Prevent → Detect → Improve Automatically</h2>
-        <p>
-          Timeless software engineering principles that worked before AI — packaged into deterministic agent workflows, QA gates, and self-improving loops.
-        </p>
+        <div class="section-head__tag">{c.loop.tag}</div>
+        <h2>{c.loop.title}</h2>
+        <p>{c.loop.subtitle}</p>
       </div>
 
       <div class="phase__grid">
-        <article class="phase-card">
-          <span class="phase-card__tag">Phase 01 · Build Right</span>
-          <h3 class="phase-card__title">Timeless SE + Deterministic Harness</h3>
-          <p class="phase-card__pain">
-            Without structure, agents generate coupled code and drift mid-task.
-          </p>
-          <ul class="phase-card__list">
-            <li><strong>SE packaged as skills:</strong> Hexagonal &amp; Clean Architecture, SOLID, DDD, double-loop BDD/TDD, Test Pyramid, Continuous Delivery, pipeline design &amp; vertical slices.</li>
-            <li><strong>Harness, loop &amp; graph engineering:</strong> robust <code>plan → implement → verify</code> loops with explicit graph transitions.</li>
-            <li><strong>Deterministic hooks &amp; cross-model orchestration:</strong> mechanical hooks + planner/executor separation and multi-model councils across Claude Code, Codex, OpenCode &amp; Antigravity.</li>
-          </ul>
-        </article>
-
-        <article class="phase-card">
-          <span class="phase-card__tag">Phase 02 · Catch What Escapes</span>
-          <h3 class="phase-card__title">Adversarial QA + Production Immune System</h3>
-          <p class="phase-card__pain">
-            Line-by-line review doesn't scale, and green unit tests still miss prod failures.
-          </p>
-          <ul class="phase-card__list">
-            <li><strong>Calibrated adversarial review:</strong> detect ghost code, hollow assertions, facade tests, and blind spots before merge.</li>
-            <li><strong>Agentic exploratory QA:</strong> end-to-end tracer bullets, business coherence sweeps, and UI state modeling.</li>
-            <li><strong>Post-prod &amp; Immune System:</strong> observability, alerting, feature flags, and turning every escaped bug into a permanent defense that kills the entire failure class.</li>
-          </ul>
-        </article>
-
-        <article class="phase-card">
-          <span class="phase-card__tag">Phase 03 · Self-Improve</span>
-          <h3 class="phase-card__title">Eval / Replay Infra + Operator UX</h3>
-          <p class="phase-card__pain">
-            Prompt tweaks without replay evals are guesswork; multi-session work burns focus.
-          </p>
-          <ul class="phase-card__list">
-            <li><strong>Session monitoring &amp; self-learning:</strong> spot abnormal agent loops, drift, or premature stops and turn friction into durable skills or gates.</li>
-            <li><strong>Session replay &amp; evals:</strong> copy a real session, slice at the exact failure point, and replay against a new skill or system prompt version.</li>
-            <li><strong>Operator UX surfaces:</strong> ongoing experiments with visual session projections, sidecars, and cockpits to stay the architect.</li>
-          </ul>
-        </article>
+        {c.loop.phases.map((phase: any) => (
+          <article class="phase-card">
+            <span class="phase-card__tag">{phase.tag}</span>
+            <h3 class="phase-card__title">{phase.title}</h3>
+            <p class="phase-card__pain">{phase.pain}</p>
+            <ul class="phase-card__list">
+              {phase.bullets.map((b: any) => (
+                <li><strong>{b.lead}</strong> {b.body}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
       </div>
 
       <div class="ecosystem-bar">
-        <span class="kw-amber">Living Ecosystem:</span> I experiment and ship new skills, hooks, and operator UX workflows every week — members receive every update in real time through Discord and the private repositories.
+        <span class="kw-amber">{c.loop.ecosystemLead}</span> {c.loop.ecosystemBody}
       </div>
     </div>
   </section>
@@ -504,42 +448,18 @@ const navLinks = [
   <section id="format" class="section--supporting format">
     <div class="container">
       <div class="section-head">
-        <div class="section-head__tag">How It Works</div>
-        <h2>Designed around your real codebase</h2>
+        <div class="section-head__tag">{c.format.tag}</div>
+        <h2>{c.format.title}</h2>
       </div>
 
       <div class="format__grid">
-        <div class="format-card format-card--spotlight">
-          <div class="format-card__tag">Core Advantage · Discord &amp; WhatsApp</div>
-          <h3>Unlimited Asynchronous Support</h3>
-          <p>
-            Message anytime to move forward on your current engineering blocker. Together we design <strong>custom skills, hooks, and agentic workflows built specifically for your project, architecture, and stack</strong>.
-          </p>
-        </div>
-
-        <div class="format-card">
-          <div class="format-card__tag">1:1 Deep Work</div>
-          <h3>Flexible 1:1 Coaching (3h or 6h)</h3>
-          <p>
-            Use your 3 hours (3-month plan) or 6 hours (6-month plan) whenever you need them — for architecture reviews, pairing on tricky refactors, or custom harness setup.
-          </p>
-        </div>
-
-        <div class="format-card">
-          <div class="format-card__tag">Every 2 Weeks</div>
-          <h3>Bi-Weekly Live Group Sessions</h3>
-          <p>
-            1-hour live session every two weeks in open Q&amp;A format. Anyone can bring questions, real production cases, or workflow demos to unpack together.
-          </p>
-        </div>
-
-        <div class="format-card">
-          <div class="format-card__tag">Private Discord + GitHub</div>
-          <h3>Community &amp; Living Repositories</h3>
-          <p>
-            Dedicated Discord channels for anytime Q&amp;A, plus continuous GitHub access to <code>devopscraft</code> and <code>coaching-skills</code> as new capabilities ship weekly.
-          </p>
-        </div>
+        {c.format.cards.map((card: any) => (
+          <div class={card.spotlight ? "format-card format-card--spotlight" : "format-card"}>
+            <div class="format-card__tag">{card.tag}</div>
+            <h3>{card.title}</h3>
+            <p>{card.body}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -548,24 +468,24 @@ const navLinks = [
   <section class="section--calm fit">
     <div class="container">
       <div class="section-head">
-        <div class="section-head__tag">Calibration</div>
-        <h2>Who this is built for</h2>
+        <div class="section-head__tag">{c.calibration.tag}</div>
+        <h2>{c.calibration.title}</h2>
       </div>
       <div class="fit__grid">
         <div class="fit-card fit-card--yes">
-          <h3 class="kw-green">This is for you if…</h3>
+          <h3 class="kw-green">{c.calibration.forYouTitle}</h3>
           <ul>
-            <li><span class="kw-cyan">✓</span><span>Coding agents already write most of your code, and line-by-line review no longer scales.</span></li>
-            <li><span class="kw-cyan">✓</span><span>You want timeless software engineering rigor (architecture, testing, CD) enforced mechanically.</span></li>
-            <li><span class="kw-cyan">✓</span><span>You want direct async help wiring custom skills, hooks, and workflows onto your own repository.</span></li>
+            {c.calibration.forYou.map((line: string) => (
+              <li><span class="kw-cyan">✓</span><span>{line}</span></li>
+            ))}
           </ul>
         </div>
         <div class="fit-card fit-card--no">
-          <h3 class="kw-red">This is NOT for you if…</h3>
+          <h3 class="kw-red">{c.calibration.notForYouTitle}</h3>
           <ul>
-            <li><span class="kw-red">✕</span><span>You are still debating whether to let AI touch production code.</span></li>
-            <li><span class="kw-red">✕</span><span>You want a passive video playlist or copy-paste prompt hacks without engineering discipline.</span></li>
-            <li><span class="kw-red">✕</span><span>You want someone to write features for you instead of building your own leverage system.</span></li>
+            {c.calibration.notForYou.map((line: string) => (
+              <li><span class="kw-red">✕</span><span>{line}</span></li>
+            ))}
           </ul>
         </div>
       </div>
@@ -576,52 +496,40 @@ const navLinks = [
   <section id="pricing" class="section--dominant">
     <div class="container">
       <div class="section-head">
-        <div class="section-head__tag">Membership</div>
-        <h2>Simple, transparent access</h2>
-        <p>Same full Discord &amp; async support on both plans — the only difference is duration and 1:1 coaching hours.</p>
+        <div class="section-head__tag">{c.pricing.tag}</div>
+        <h2>{c.pricing.title}</h2>
+        <p>{c.pricing.subtitle}</p>
       </div>
 
       <div class="pricing-card">
         <div class="pricing-tiers">
-          <div class="tier-box">
-            <div class="tier-box__top">
-              <span class="tier-box__name">3-Month Access</span>
+          {c.pricing.tiers.map((tier: any) => (
+            <div class={tier.featured ? "tier-box tier-box--featured" : "tier-box"}>
+              <div class="tier-box__top">
+                <span class="tier-box__name">{tier.name}</span>
+                {tier.badge && <span class="tier-box__badge">{tier.badge}</span>}
+              </div>
+              <div class="tier-box__price">
+                <span class="tier-box__amount">{tier.price}</span>
+                <span class="tier-box__monthly">{tier.monthly}</span>
+              </div>
+              <div class="tier-box__diff">
+                Includes <strong>{tier.diffLead}</strong> {tier.diffBody}
+              </div>
             </div>
-            <div class="tier-box__price">
-              <span class="tier-box__amount">€500</span>
-              <span class="tier-box__monthly">(€167 / mo)</span>
-            </div>
-            <div class="tier-box__diff">
-              Includes <strong>3 hours of 1:1 coaching</strong> — usable anytime over 3 months.
-            </div>
-          </div>
-
-          <div class="tier-box tier-box--featured">
-            <div class="tier-box__top">
-              <span class="tier-box__name">6-Month Access</span>
-              <span class="tier-box__badge">Save €200</span>
-            </div>
-            <div class="tier-box__price">
-              <span class="tier-box__amount">€800</span>
-              <span class="tier-box__monthly">(€133 / mo)</span>
-            </div>
-            <div class="tier-box__diff">
-              Includes <strong>6 hours of 1:1 coaching</strong> — usable anytime over 6 months.
-            </div>
-          </div>
+          ))}
         </div>
 
         <div class="pricing-shared">
-          <div class="pricing-shared__title">Included in both options</div>
+          <div class="pricing-shared__title">{c.pricing.sharedTitle}</div>
           <ul class="pricing-shared__list">
-            <li><span class="kw-cyan">✓</span><span><strong>Unlimited async support</strong> via Discord &amp; WhatsApp (custom skills, hooks &amp; workflows for your stack)</span></li>
-            <li><span class="kw-cyan">✓</span><span><strong>1-hour live group session every 2 weeks</strong> (open Q&amp;A)</span></li>
-            <li><span class="kw-cyan">✓</span><span><strong>Private Discord community</strong> &amp; dedicated Q&amp;A channels</span></li>
-            <li><span class="kw-cyan">✓</span><span><strong>Continuous weekly updates</strong> to <code>devopscraft</code> &amp; <code>coaching-skills</code> repos + ongoing experiments</span></li>
+            {c.pricing.sharedItems.map((item: any) => (
+              <li><span class="kw-cyan">✓</span><span><strong>{item.lead}</strong> {item.body}</span></li>
+            ))}
           </ul>
         </div>
 
-        <a href={calUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary pricing-card__cta">Book a Discovery Call</a>
+        <a href={c.links.calUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary pricing-card__cta">{c.pricing.ctaLabel}</a>
       </div>
     </div>
   </section>
@@ -630,26 +538,16 @@ const navLinks = [
   <section id="faq" class="section--calm faq">
     <div class="container">
       <div class="section-head">
-        <div class="section-head__tag">FAQ</div>
-        <h2>Common questions</h2>
+        <div class="section-head__tag">{c.faq.tag}</div>
+        <h2>{c.faq.title}</h2>
       </div>
       <div class="faq__grid">
-        <div class="faq-item">
-          <h3>What does "unlimited async support" cover?</h3>
-          <p>Whenever you hit a blocker on your real codebase, message on Discord or WhatsApp. We debug the issue and build custom skills, hooks, or agentic workflows for your exact project and stack.</p>
-        </div>
-        <div class="faq-item">
-          <h3>When can I use my 1:1 coaching hours?</h3>
-          <p>Anytime during your 3-month or 6-month window — split into focused 30–60 minute sessions whenever you need live pairing, architecture review, or harness setup.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Which coding agents and stacks work?</h3>
-          <p>The principles and skills are stack-agnostic (backend, mobile, web, pipelines) and tested across Claude Code, Codex, OpenCode, and Antigravity.</p>
-        </div>
-        <div class="faq-item">
-          <h3>What happens after 3 or 6 months?</h3>
-          <p>No automatic lock-in. You keep everything you built for your codebase, and you can renew if you want continued access to live sessions, async support, and new weekly updates.</p>
-        </div>
+        {c.faq.items.map((item: any) => (
+          <div class="faq-item">
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -658,15 +556,13 @@ const navLinks = [
   <section id="contact" class="section--calm">
     <div class="container">
       <div class="contact-band__box">
-        <div class="section-head__tag">Direct Contact</div>
-        <h2>Questions about your stack or fit?</h2>
-        <p>
-          Book a quick discovery call, or reach out directly on WhatsApp or email to see if your current setup is a good match.
-        </p>
+        <div class="section-head__tag">{c.contact.tag}</div>
+        <h2>{c.contact.title}</h2>
+        <p>{c.contact.subtitle}</p>
         <div class="contact-band__actions">
-          <a href={calUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary">Book a Discovery Call</a>
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn btn--secondary">WhatsApp (+33 7 59 65 43 44)</a>
-          <a href={emailUrl} class="btn btn--secondary">devops.craftsman@gmail.com</a>
+          <a href={c.links.calUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary">{c.contact.primaryCta}</a>
+          <a href={c.links.whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn btn--secondary">{c.contact.whatsappLabel}</a>
+          <a href={c.links.emailUrl} class="btn btn--secondary">{c.contact.emailLabel}</a>
         </div>
       </div>
     </div>
